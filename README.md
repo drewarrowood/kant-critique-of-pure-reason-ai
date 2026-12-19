@@ -12,7 +12,7 @@ Vorbereitet am 19. December 2026 (Eastern Time) von der Arbeitsebenbildlichkeit 
 
 Dieses Repositorium bereitet eine Prüfung der künstlichen Vernunft nach dem Plane der *Kritik der reinen Vernunft* (zweite Auflage 1787) vor. Es fragt nicht, was Maschinen leisten, sondern mit welchem Rechte sie etwas als Erkenntniß ausgeben: „Die Rechtslehrer, wenn sie von Befugnissen und Anmaßungen reden, unterscheiden in einem Rechtshandel die Frage über das, was Rechtens ist ( quid iuris ), von der, die die Thatsache angeht ( quid facti )“ (*de-krv-1787-B-aa03.txt*, AA III 099:15–17, L3017–3019). Die Thatsache, daß ein System fließend antwortet, ist noch kein Rechtsgrund für das, was es behauptet.
 
-Die Vorbereitung umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), die bindenden Regeln ([RULES.md](RULES.md)), das Quellenverzeichniß ([SOURCES.md](SOURCES.md)) und fünf Kapitelgerüste, in denen die Arbeit sogleich beginnen kann. Die Ausführung selbst steht noch aus.
+Die Vorbereitung umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), die bindenden Regeln ([RULES.md](RULES.md)), das Quellenverzeichniß ([SOURCES.md](SOURCES.md)) und fünf Kapitelgerüste, in denen die Arbeit sogleich beginnen kann. Die [Vorrede](00-vorrede/vorrede.md) liegt bereits vollständig zweisprachig vor; die übrigen Haupttheile folgen.
 
 ---
 
@@ -20,7 +20,7 @@ Die Vorbereitung umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)
 
 This repository prepares an examination of artificial reason on the plan of the *Critique of Pure Reason* (second edition, 1787). It asks not what machines achieve, but by what right they put anything forward as knowledge: "Jurists, when they speak of rights and claims, distinguish in a cause the question of right (*quid juris*) from the question of fact (*quid facti*)" (own translation; the German is at *de-krv-1787-B-aa03.txt*, AA III 099:15–17, L3017–3019). The fact that a system answers fluently is not yet a title to what it asserts.
 
-The preparation comprises the architectonic ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), the binding rules ([RULES.md](RULES.md)), the source ledger ([SOURCES.md](SOURCES.md)), and five chapter stubs in which the writing can begin at once. The writing itself is still to come.
+The preparation comprises the architectonic ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), the binding rules ([RULES.md](RULES.md)), the source ledger ([SOURCES.md](SOURCES.md)), and five chapter stubs in which the writing can begin at once. The [Preface](00-vorrede/vorrede.md) is now complete in both languages; the remaining main divisions follow.
 
 ## 2. Kritisches Verfahren: 9 der Stäbe · Stärke
 
@@ -68,7 +68,8 @@ Every quotation names the work, Akademie volume, page and line, and the file lin
 | `ARCHITEKTONIK.md` | Zweisprachiger Bauplan, der jeden Haupttheil der *Kritik* auf die künstliche Intelligenz bezieht |
 | `RULES.md` | Bindende kritische Regeln und Prüfliste vor jedem Commit |
 | `SOURCES.md` | Geprüftes Quellenverzeichniß, geprüfte Ankerstellen, NOT YET FETCHED |
-| `00-vorrede/README.md` | Vorrede und Einleitung |
+| `00-vorrede/README.md` | Vorrede und Einleitung (Übersicht) |
+| `00-vorrede/vorrede.md` | **Vorrede / Preface** (ausgeführt, zweisprachig, geprüft) |
 | `01-aesthetik/README.md` | Transscendentale Ästhetik |
 | `02-analytik/README.md` | Transscendentale Analytik |
 | `03-dialektik/README.md` | Transscendentale Dialektik |
@@ -86,7 +87,8 @@ Die Quelldateien selbst werden nicht in dieses Repositorium kopiert; sie liegen 
 | `ARCHITEKTONIK.md` | Bilingual blueprint relating every main division of the *Critique* to artificial intelligence |
 | `RULES.md` | Binding critical rules and pre-commit audit checklist |
 | `SOURCES.md` | Verified source ledger, verified anchor passages, NOT YET FETCHED |
-| `00-vorrede/README.md` | Preface and Introduction |
+| `00-vorrede/README.md` | Preface and Introduction (overview) |
+| `00-vorrede/vorrede.md` | **Vorrede / Preface** (written, bilingual, verified) |
 | `01-aesthetik/README.md` | Transcendental Aesthetic |
 | `02-analytik/README.md` | Transcendental Analytic |
 | `03-dialektik/README.md` | Transcendental Dialectic |

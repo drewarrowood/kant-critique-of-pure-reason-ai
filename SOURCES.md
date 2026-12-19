@@ -114,6 +114,11 @@ Jede Stelle wurde am 19. December 2026 in der genannten Datei nachgelesen. Deuts
 | 20 | `de-prolegomena-1783-aa04.txt`: „was mir vor vielen Jahren zuerst den dogmatischen Schlummer / unterbrach“ | AA IV 260:07–08 | L228–229 | eigene Übersetzung |
 | 21 | `de-aufklaerung-1784-aa08.txt`: „räsonnirt, so viel ihr / wollt, und worüber ihr wollt; aber gehorcht!“ | AA VIII 037:03–04 | L102–103 | eigene Übersetzung |
 | 22 | `de-metaphysik-der-sitten-1797-aa06.txt`: „Das Strafgesetz ist ein kategorischer / Imperativ“ | AA VI 331:31–32 | L4191–4192 | eigene Übersetzung (keine gemeinfreie englische AA VI auf der Arbeitsplatte) |
+| 23 | „den sicheren Gang einer Wissenschaft“ / „ein bloßes Herumtappen sei“ | AA III 007:03, 007:11 | L52, L60 | eigene Übersetzung (vgl. Meiklejohn L644) |
+| 24 | `de-krv-1781-A-aa04.txt`: „einen Gerichtshof einzusetzen, der sie bei ihren gerechten / Ansprüchen sichere, dagegen aber alle grundlose Anmaßungen nicht / durch Machtsprüche, sondern nach ihren ewigen und unwandelbaren Gesetzen / abfertigen könne; und dieser ist kein anderer als die Kritik der / reinen Vernunft selbst.“ | AA IV 009:06–10 | L122–126 | Meiklejohn: „to establish / a tribunal, which may secure it in its well-grounded claims, while it / pronounces against all baseless assumptions and pretensions, not in an / arbitrary manner, but according to its own eternal and unchangeable / laws. This tribunal is nothing less than the _Critical Investigation of / Pure Reason_.“ L415–420 |
+| 25 | „Man versuche es daher / einmal, ob wir nicht in den Aufgaben der Metaphysik damit besser / fortkommen, daß wir annehmen, die Gegenstände müssen sich nach unserem / Erkenntniß richten“ / „Es ist hiemit / eben so, als mit den ersten Gedanken des Copernicus bewandt“ | AA III 012:03–06, 012:08–09 | L225–228, L230–231 | Meiklejohn L812–814, L818 |
+| 26 | „daß wir nämlich von den Dingen nur das a priori / erkennen, was wir selbst in sie legen.“ | AA III 013:02–03 | L262–263 | Meiklejohn: „that we only cognize in things _à / priori_ that which we ourselves place in them.“ L846–847 |
+| 27 | „nicht der geschwätzigen Seichtigkeit unter dem angemaßten / Namen der Popularität, oder wohl gar dem Scepticism, der mit / der ganzen Metaphysik kurzen Proceß macht“ | AA III 021:33–35 | L559–561 | Meiklejohn L1199–1202 |
 
 ---
 
@@ -145,6 +150,11 @@ Every passage was reread on 19 December 2026 in the file named. German from `de-
 | 20 | `de-prolegomena-1783-aa04.txt`: "was mir vor vielen Jahren zuerst den dogmatischen Schlummer / unterbrach" | AA IV 260:07–08 | L228–229 | own translation |
 | 21 | `de-aufklaerung-1784-aa08.txt`: "räsonnirt, so viel ihr / wollt, und worüber ihr wollt; aber gehorcht!" | AA VIII 037:03–04 | L102–103 | own translation |
 | 22 | `de-metaphysik-der-sitten-1797-aa06.txt`: "Das Strafgesetz ist ein kategorischer / Imperativ" | AA VI 331:31–32 | L4191–4192 | own translation (no public-domain English AA VI on disk) |
+| 23 | "den sicheren Gang einer Wissenschaft" / "ein bloßes Herumtappen sei" | AA III 007:03, 007:11 | L52, L60 | own translation (cf. Meiklejohn L644) |
+| 24 | `de-krv-1781-A-aa04.txt`: "einen Gerichtshof einzusetzen, der sie bei ihren gerechten / Ansprüchen sichere, dagegen aber alle grundlose Anmaßungen nicht / durch Machtsprüche, sondern nach ihren ewigen und unwandelbaren Gesetzen / abfertigen könne; und dieser ist kein anderer als die Kritik der / reinen Vernunft selbst." | AA IV 009:06–10 | L122–126 | Meiklejohn L415–420 |
+| 25 | "Man versuche es daher / einmal, ob wir nicht in den Aufgaben der Metaphysik damit besser / fortkommen, daß wir annehmen, die Gegenstände müssen sich nach unserem / Erkenntniß richten" / "Es ist hiemit / eben so, als mit den ersten Gedanken des Copernicus bewandt" | AA III 012:03–06, 012:08–09 | L225–228, L230–231 | Meiklejohn L812–814, L818 |
+| 26 | "daß wir nämlich von den Dingen nur das a priori / erkennen, was wir selbst in sie legen." | AA III 013:02–03 | L262–263 | Meiklejohn L846–847 |
+| 27 | "nicht der geschwätzigen Seichtigkeit unter dem angemaßten / Namen der Popularität, oder wohl gar dem Scepticism, der mit / der ganzen Metaphysik kurzen Proceß macht" | AA III 021:33–35 | L559–561 | Meiklejohn L1199–1202 |
 
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
