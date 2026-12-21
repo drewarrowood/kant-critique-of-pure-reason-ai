@@ -22,9 +22,9 @@ Zuerst klares Königsberger Deutsch des achtzehnten Jahrhunderts, darunter die v
 
 ## 2. Anführung
 
-Nur belegte Anführungen: Werk, AA Band Seite:Zeile, Datei, Dateizeile. Nichts aus dem Gedächtniß. Keine A/B-Seitenzahlen als geprüft, solange keine Ausgabe mit A/B-Randpaginierung vorliegt (Hg2). Nicht Beschafftes heißt NOT YET FETCHED. Deutsche Citate nur aus deutschen Originalen auf der Arbeitsplatte; englische Citate nur aus benannten Übersetzungen dort oder als eigene Übersetzung gekennzeichnet.
+Nur belegte Anführungen: Werk, AA Band Seite:Zeile, Datei, Dateizeile. Nichts aus dem Gedächtniß. A/B-Seitenzahlen nur, wenn sie an den geprüften Ausgaben unter `/workspace/kant-likeness/sources/krv-ab/` auf der Platte hergeleitet sind; sie stehen dann neben AA III / AA IV. A/B-Zahlen aus dem Gedächtniß bleiben verboten (Hg2). Nicht Beschafftes heißt NOT YET FETCHED. Deutsche Citate nur aus deutschen Originalen auf der Arbeitsplatte; englische Citate nur aus benannten Übersetzungen dort oder als eigene Übersetzung gekennzeichnet.
 
-*Located citations only: work, AA volume page:line, file, file line. Nothing from memory. No A/B page numbers as verified until an edition with A/B marginal pagination is on disk (Hg2). What is not fetched is called NOT YET FETCHED. German quotations only from German originals on disk; English quotations only from named translations there, or marked as own translation.*
+*Located citations only: work, AA volume page:line, file, file line. Nothing from memory. A/B page numbers only when derived from the verified editions on disk under `/workspace/kant-likeness/sources/krv-ab/`; they then stand beside AA III / AA IV. A/B numbers from memory remain forbidden (Hg2). What is not fetched is called NOT YET FETCHED. German quotations only from German originals on disk; English quotations only from named translations there, or marked as own translation.*
 
 ## 3. Sitz: 9 der Stäbe · Stärke
 
@@ -52,7 +52,7 @@ Die kritische Grenze wird gehalten, damit die Vernunft bestehen kann; die Verthe
 - **Hu1 — Humes Zweifel richtig darstellen.** Die Zweite Analogie beantwortet den allgemeinen Grundsatz der Ursächlichkeit, nicht besondere empirische Gesetze oder die Gewohnheit. *Anwendung:* statistische Correlation in Modellen weder als Widerlegung noch als Bestätigung der Zweiten Analogie ausgeben.
 - **Hu4 — *Achtung* und die Gehorsamsclausel von 1784** („räsonnirt, so viel ihr wollt, und worüber ihr wollt; aber gehorcht!“, AA VIII 037:03–04, L102–103) bleiben unangetastet.
 - **Hg1 — Die *Kritik* gegen die dialektische Einverleibung in Hegel** (und gegen Heidegger) vertheidigen.
-- **Hg2 — Ehrlichkeit der Paginierung** (siehe § 2).
+- **Hg2 — Ehrlichkeit der Paginierung** (siehe § 2). Seit dem 21. December 2026 liegen geprüfte Ausgaben mit A/B-Paginierung unter `/workspace/kant-likeness/sources/krv-ab/` vor (A 1781 aus dem Deutschen Textarchiv, B 1787 mit `[B n]`-Marken nach dem Scan der Bayerischen Staatsbibliothek). Ihre A/B-Seitenzahlen werden neben AA III / AA IV gebraucht, und `verify_quotes.py` prüft jede davon gegen diese Dateien. Stellen nur in B (Vorrede B, B-Deduction, Widerlegung des Idealismus) tragen nur B, Stellen nur in A (Vorrede A, A-Deduction) nur A; die unbezifferte Vorrede A bleibt nur mit AA IV belegt. Ungeprüfte A/B-Zahlen aus dem Gedächtniß bleiben verboten.
 
 ---
 
@@ -76,14 +76,14 @@ Die kritische Grenze wird gehalten, damit die Vernunft bestehen kann; die Verthe
 - **Hu1 — State Hume's doubt correctly.** The Second Analogy answers the general principle of causality, not particular empirical laws or custom. *Application:* do not present statistical correlation in models as either a refutation or a confirmation of the Second Analogy.
 - **Hu4 — *Respect* and the obedience clause of 1784** ("räsonnirt, so viel ihr wollt, und worüber ihr wollt; aber gehorcht!", AA VIII 037:03–04, L102–103) remain untouched.
 - **Hg1 — Defend the *Critique* against dialectical absorption into Hegel** (and against Heidegger).
-- **Hg2 — Honesty of pagination** (see § 2).
+- **Hg2 — Honesty of pagination** (see § 2). Since 21 December 2026 verified editions with A/B pagination are on disk under `/workspace/kant-likeness/sources/krv-ab/` (A 1781 from the Deutsches Textarchiv, B 1787 with `[B n]` markers aligned to the Bayerische Staatsbibliothek scan). Their A/B page numbers are used beside AA III / AA IV, and `verify_quotes.py` checks each of them against those files. Passages only in B (B preface, B-Deduction, Refutation of Idealism) carry B only, passages only in A (A preface, A-Deduction) carry A only; the unnumbered A preface stays cited by AA IV alone. Unverified A/B numbers from memory remain forbidden.
 
 ## 5. Prüfliste vor jedem Commit
 
 1. Minderjährigenregel beachtet?
 2. Deutsch zuerst, vollständige englische Übersetzung darunter, beides gezeigt?
 3. Jedes Citat auf der Arbeitsplatte nachgelesen und mit Datei, AA Seite:Zeile und L belegt?
-4. Keine A/B-Seitenzahl als geprüft ausgegeben?
+4. Keine A/B-Seitenzahl, die nicht an `krv-ab/` auf der Platte hergeleitet ist?
 5. Jede englische Wiedergabe einer deutschen Stelle entweder aus Meiklejohn (mit L) oder als eigene Übersetzung gekennzeichnet?
 6. Jedes transscendentale Argument mit Gegebenem, nothwendiger Bedingung und Scheiternsbedingung versehen (R5)?
 7. N1/Hu2 offen gehalten; N2 nicht erweicht; N3/Hu3 nicht verschwiegen, wo berührt?
@@ -98,7 +98,7 @@ Die kritische Grenze wird gehalten, damit die Vernunft bestehen kann; die Verthe
 1. Minors rule observed?
 2. German first, full English translation beneath, both shown?
 3. Every quotation reread on disk and located with file, AA page:line and L?
-4. No A/B page number presented as verified?
+4. No A/B page number that is not derived from `krv-ab/` on disk?
 5. Every English rendering of a German passage either from Meiklejohn (with L) or marked as own translation?
 6. Every transcendental argument supplied with given, necessary condition and condition of failure (R5)?
 7. N1/Hu2 kept open; N2 not softened; N3/Hu3 not passed over where touched?

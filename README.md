@@ -56,13 +56,13 @@ German quotations come only from the German originals verified on disk under `/w
 
 ## 4. Maßstab der Anführung
 
-Jede Anführung nennt Werk, Akademie-Band, Seite und Zeile sowie die Zeile der Datei („L“). Aus dem Gedächtniß wird nichts angeführt. Die Randpaginierung der Ausgaben A (1781) und B (1787) liegt in keiner geprüften Datei vor; daher werden hier nur AA III / AA IV Seite:Zeile und Dateizeilen angegeben (Regel Hg2). Was nicht beschafft ist, wird als NOT YET FETCHED bezeichnet und nicht angeführt.
+Jede Anführung nennt Werk, Akademie-Band, Seite und Zeile sowie die Zeile der Datei („L“). Aus dem Gedächtniß wird nichts angeführt. Seit dem 21. December 2026 liegt die Randpaginierung der Ausgaben A (1781) und B (1787) in geprüften Dateien unter `/workspace/kant-likeness/sources/krv-ab/` vor; die dort hergeleiteten A/B-Seitenzahlen stehen neben AA III / AA IV Seite:Zeile und den Dateizeilen. A/B-Zahlen aus dem Gedächtniß bleiben verboten (Regel Hg2). Was nicht beschafft ist, wird als NOT YET FETCHED bezeichnet und nicht angeführt.
 
 ---
 
 ## 4. Citation standard
 
-Every quotation names the work, Akademie volume, page and line, and the file line ("L"). Nothing is quoted from memory. The marginal pagination of editions A (1781) and B (1787) is in no verified file; therefore only AA III / AA IV page:line and file lines are given here (rule Hg2). What has not been fetched is named NOT YET FETCHED and is not quoted.
+Every quotation names the work, Akademie volume, page and line, and the file line ("L"). Nothing is quoted from memory. Since 21 December 2026 the marginal pagination of editions A (1781) and B (1787) is in verified files under `/workspace/kant-likeness/sources/krv-ab/`; the A/B page numbers derived there stand beside AA III / AA IV page:line and the file lines. A/B numbers from memory remain forbidden (rule Hg2). What has not been fetched is named NOT YET FETCHED and is not quoted.
 
 ## 5. Karte des Repositoriums
 

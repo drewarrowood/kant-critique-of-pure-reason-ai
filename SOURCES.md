@@ -245,15 +245,37 @@ Auf dem Regal liegen ferner, hier aber nicht angeführt: Forster (1786), Herder,
 
 Prüfung (`verify_quotes.py`, im Repositorium; prüft jede Anführung wortgetreu gegen die genannte Datei und, bei Regal-Anführungen, gegen die angegebene Zeile L): 72 neue Regal-Anführungen aus § 3d (8 aus Jacobi, 64 aus Boltzmann, Clausius, Planck und Einsteins Lichtquanten-Abhandlung; deutsche und englische Hälften zusammen, Wiederholungen mitgezählt), 0 Abweichungen. Regal insgesamt (Logik, Raumzeit, Gegner, Physik): 157 Anführungen, 0 Abweichungen. Im ganzen Repositorium: 220 deutsche und 61 englische Kant-Anführungen, die einer Quelle auf der Platte zugeordnet sind, wortgetreu gefunden (dabei werden Anführungen in „…“ auch dann gezählt, wenn sie englisch sind, und Anführungen in "…", wenn sie deutsch sind; SOURCES.md bezeichnet Zeilenumbrüche der Quelle mit „ / “); 0 Abweichungen; 0 A/B-Seitenzahlen (Hg2). Nicht als Quellenanführungen gezählt: 64 deutsche Wiedergaben, die als *eigene Übersetzung* gekennzeichnet sind, 42 englische Wiedergaben, die als *own translation* gekennzeichnet sind, und 19 Zeichenketten in Anführungszeichen, die Begriffe, Titel, Weisungen oder moderne Wendungen sind.
 
+## 3e. A/B-Paginierung der Kritik und Quellen zu Berechenbarkeit und Information (21. December 2026)
+
+Auf Drew Arrowoods Wort „Continue“ wurden geprüfte A/B-Seitenzahlen neben die Akademie-Belege gesetzt und Anführungen aus dem Regal `/workspace/kant-likeness/sources/computability/` eingearbeitet: Boole (1854), Shannon (1948) und Turing (1950) in Analytik § 10.7, Turing (1950) außerdem in Dialektik § 7.5. Die Pfade gelten relativ zu `/workspace/kant-likeness/sources/`.
+
+| Datei | Werk / Ausgabe | Zeilen | SHA-256 (Anfang) | Gebrauch |
+|---|---|---|---|---|
+| `krv-ab/de-krv-1781-A-dta-normalized.txt` | *Critik der reinen Vernunft* (1781), Abschrift des Deutschen Textarchivs, normalisiert, mit Seitenumbrüchen A 1–A 856 (41 ungedruckte Seitenzahlen als ergänzt bezeichnet); Kants Text gemeinfrei, DTA-Auszeichnung CC BY-SA 4.0 | 23.894 | `a281df32851fd698…` | A-Seitenzahlen |
+| `krv-ab/de-krv-1787-B-aa03-Bpaginated.txt` | *Kritik der reinen Vernunft* (1787), Akademietext (AA III) mit `[B n]`-Marken nach dem Scan der Bayerischen Staatsbibliothek; 35 Seitenanfänge von Hand am Scan geprüft | 20.401 | `736063c2cbb408ac…` | B-Seitenzahlen |
+| `krv-ab/concordance-AB-AA.tsv` | Konkordanz A/B ↔ AA III / AA IV | 1.816 | `adb906d27de24d95…` | Gegenprobe |
+| `computability/boole-1854-laws-of-thought-en-pg15114-from-latex.txt` | George Boole, *An Investigation of the Laws of Thought* (1854), Project Gutenberg Nr. 15114, aus der LaTeX-Quelle ohne OCR; in den USA gemeinfrei | 24.979 | `9584abac4bb1e913…` | Analytik § 10.7 |
+| `computability/shannon-1948-mathematical-theory-of-communication-en-reprint.txt` | Claude E. Shannon, *A Mathematical Theory of Communication* (1948), neu gesetzter Nachdruck (*Reprinted with corrections*), pdftotext ohne OCR | 5.388 | `295832a76d63139b…` | Analytik § 10.7 |
+| `computability/turing-1950-computing-machinery-and-intelligence-en-depositonce-reprint2026.txt` | Alan M. Turing, *Computing Machinery and Intelligence* (Mind 1950), Nachdruck DepositOnce 2026, Public Domain Mark 1.0, pdftotext ohne OCR | 1.233 | `7340f8c0d8012ce3…` | Analytik § 10.7; Dialektik § 7.5 |
+
+**A/B-Seitenzahlen.** 285 Akademie-Belege in den sechs Dateien (Vorrede, Ästhetik, Analytik, Dialektik, Methodenlehre, Architektonik) tragen nun eine A/B-Angabe: 185 mit A und B, 12 nur mit A, 88 nur mit B. Zwei Belege der unbezifferten Vorrede A (AA IV 009:06–10) bleiben nur mit AA IV belegt. Wo die Fassung A im Wortlaut von B abweicht und die A-Seite nicht sicher gefunden wurde, steht nur B. Bei der Antinomie wurde die Seitenfolge der B-Marken beachtet und jeder Treffer über die Akademie-Seite der Fundstelle entschieden. `verify_quotes.py` leitet jede A/B-Angabe durch einfache Teilzeichensuche neu her: 285 geprüft, 0 nicht hergeleitet.
+
+**Lizenzstand Shannon (1948).** Die Datei ist nicht als gemeinfrei bestätigt; ob das Urheberrecht von 1948 erneuert wurde, ist nicht geprüft, und der Nachdruck trägt keine Lizenzangabe. Sie dient nur der internen Quellenarbeit. Hier stehen nur vier kurze Auszüge in Prosa (L19, L20–21, L21–22, L824), keine Formeln.
+
+**Turing (1950).** Angeführt wird nur Turings eigene Prosa. Die Herausgebernotizen und das Abstract des Nachdrucks von 2026 (DepositOnce) sind Zusätze der Herausgeber und werden nicht angeführt.
+
+Prüfung: 33 Regal-Anführungen aus `computability/` (8 Boole, 8 Shannon, 17 Turing; deutsche und englische Hälften zusammen, Wiederholungen mitgezählt), 0 Abweichungen. Regal insgesamt: 190 Anführungen, 0 Abweichungen. Im ganzen Repositorium: 223 deutsche und 61 englische Kant-Anführungen, die einer Quelle auf der Platte zugeordnet sind, wortgetreu gefunden; 0 Abweichungen; 285 geprüfte A/B-Angaben.
+
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
-1. **A/B-Randpaginierung** der *Kritik der reinen Vernunft* — keine beschaffte Datei druckt A/B-Seitenzahlen (Hg2).
+1. ~~**A/B-Randpaginierung** der *Kritik der reinen Vernunft*~~ — seit dem 21. December 2026 beschafft und in § 3e verzeichnet; die A/B-Seitenzahlen stehen neben AA III / AA IV.
 2. **Englisch zu Friedrich Heinrich Jacobis Beylage von 1787** — keine gemeinfreie englische Übersetzung beschafft; die englische Wiedergabe in Analytik § 8 ist eigene Übersetzung, gekennzeichnet. (Jacobis deutscher Text ist seit dem 20. December 2026 beschafft und in § 3d verzeichnet.)
 3. **Georg Forsters und J. G. Herders Entgegnungen zur Rassenfrage** (N3) — seit dem 20. December 2026 auf dem Regal unter `/workspace/kant-likeness/sources/critics/`, in diesem Repositorium aber noch nicht angeführt.
 4. Englisch für: *Der Streit der Fakultäten*; *Racen* (1775); *teleologische Principien* (1788); *Gegenden im Raume* (1768); *Die Metaphysik der Sitten* (AA VI). Bis dahin eigene Übersetzung, gekennzeichnet.
 5. **Quellen zur künstlichen Intelligenz** (Aufsätze zu Sprachmodellen, Tokenisierung, Aufmerksamkeit, Hallucination) — für dieses Repositorium noch nicht beschafft und geprüft; Aussagen über KI-Verfahren sind hier allgemeine Beschreibungen und keine Anführungen.
 6. **Quantenmechanik nach 1925, Verschränkung und der Satz von Bell** — nicht beschafft; was Ästhetik § 10.4 über die Verschränkung sagt, bleibt allgemeine Beschreibung ohne Anführungen. Die classische Thermodynamik (Clausius 1867, Boltzmann) und die frühe Quantentheorie (Planck 1914, Einstein 1905, Lichtquanten) sind seit dem 20. December 2026 beschafft und in § 3d verzeichnet; die Quellen der nichteuklidischen Geometrie, der Relativitätstheorie, der neueren Logik und der relativistischen Kosmologie in § 3c. Ebenfalls nicht beschafft: Clausius' deutsche Abhandlung von 1865 und Plancks deutsche *Vorlesungen über die Theorie der Wärmestrahlung*.
 7. **Frege, *Begriffsschrift* (1879)**, **Frege, *Über Sinn und Bedeutung*** S. 37–50 und eine gemeinfreie englische Übersetzung davon, **Weyl, *Space—Time—Matter***, sowie die deutschen Urschriften von Cantor, Dedekind und Hilbert — nicht beschafft oder wegen beschädigter Texterkennung nicht aufgenommen.
+8. **Gödel (1931)**, **Turing (1936/37)**, **Church (1936)** und **Post (1936)** — nicht beschafft (nur fehlerhafte OCR-Fassungen oder keine offen lizenzierte Textfassung); NOT YET FETCHED, nicht angeführt.
 
 ---
 
@@ -304,12 +326,34 @@ Also on the shelf, but not quoted here: Forster (1786), Herder, *Ideen* (1784/17
 
 Verification (`verify_quotes.py`, in the repository; checks every quotation verbatim against the named file and, for shelf quotations, against the stated line L): 72 new shelf quotations from § 3d (8 from Jacobi, 64 from Boltzmann, Clausius, Planck, and Einstein's paper on light quanta; German and English halves together, repetitions counted), 0 mismatches. Shelf in total (logic, spacetime, critics, physics): 157 quotations, 0 mismatches. Across the whole repository: 220 German and 61 English Kant quotations assigned to a source on disk, found verbatim (quotations in “…” are counted even when English, and quotations in "…" even when German; SOURCES.md marks line breaks of the source with " / "); 0 mismatches; 0 A/B page numbers (Hg2). Not counted as source quotations: 64 German renderings marked *eigene Übersetzung*, 42 English renderings marked *own translation*, and 19 strings in quotation marks that are terms, titles, instructions, or modern phrases.
 
+## 3e. A/B pagination of the Critique and sources on computability and information (21 December 2026)
+
+On Drew Arrowood's word "Continue", verified A/B page numbers were placed beside the Akademie citations, and quotations from the shelf `/workspace/kant-likeness/sources/computability/` were worked in: Boole (1854), Shannon (1948), and Turing (1950) in Analytic § 10.7, and Turing (1950) also in Dialectic § 7.5. Paths are relative to `/workspace/kant-likeness/sources/`.
+
+| File | Work / edition | Lines | SHA-256 (prefix) | Used for |
+|---|---|---|---|---|
+| `krv-ab/de-krv-1781-A-dta-normalized.txt` | *Critik der reinen Vernunft* (1781), Deutsches Textarchiv transcription, normalized, with page breaks A 1–A 856 (41 unprinted page numbers marked as supplied); Kant's text public domain, DTA markup CC BY-SA 4.0 | 23,894 | `a281df32851fd698…` | A page numbers |
+| `krv-ab/de-krv-1787-B-aa03-Bpaginated.txt` | *Kritik der reinen Vernunft* (1787), Akademie text (AA III) with `[B n]` markers aligned to the Bayerische Staatsbibliothek scan; 35 page starts checked by hand against the scan | 20,401 | `736063c2cbb408ac…` | B page numbers |
+| `krv-ab/concordance-AB-AA.tsv` | Concordance A/B ↔ AA III / AA IV | 1,816 | `adb906d27de24d95…` | Cross-check |
+| `computability/boole-1854-laws-of-thought-en-pg15114-from-latex.txt` | George Boole, *An Investigation of the Laws of Thought* (1854), Project Gutenberg No. 15114, from the LaTeX source without OCR; public domain in the United States | 24,979 | `9584abac4bb1e913…` | Analytic § 10.7 |
+| `computability/shannon-1948-mathematical-theory-of-communication-en-reprint.txt` | Claude E. Shannon, *A Mathematical Theory of Communication* (1948), re-typeset reprint (*Reprinted with corrections*), pdftotext without OCR | 5,388 | `295832a76d63139b…` | Analytic § 10.7 |
+| `computability/turing-1950-computing-machinery-and-intelligence-en-depositonce-reprint2026.txt` | Alan M. Turing, *Computing Machinery and Intelligence* (Mind 1950), DepositOnce reprint 2026, Public Domain Mark 1.0, pdftotext without OCR | 1,233 | `7340f8c0d8012ce3…` | Analytic § 10.7; Dialectic § 7.5 |
+
+**A/B page numbers.** 285 Akademie citations in the six files (Preface, Aesthetic, Analytic, Dialectic, Doctrine of Method, Architectonic) now carry an A/B label: 185 with A and B, 12 with A only, 88 with B only. Two citations of the unnumbered A preface (AA IV 009:06–10) remain cited by AA IV alone. Where the A wording differs from B and the A page could not be found with certainty, only B is given. In the antinomy the ordering of the B markers was respected, and each hit was decided by the Akademie page of the locus. `verify_quotes.py` re-derives every A/B label by plain substring search: 285 checked, 0 not re-derived.
+
+**License status of Shannon (1948).** The file is not confirmed as public domain; whether the 1948 copyright was renewed has not been checked, and the reprint carries no license statement. It is kept for internal shelf work only. Only four brief prose excerpts are used here (L19, L20–21, L21–22, L824), no formulas.
+
+**Turing (1950).** Only Turing's own prose is quoted. The editor's notes and the abstract of the 2026 DepositOnce reprint are additions by the editors and are not quoted.
+
+Verification: 33 shelf quotations from `computability/` (8 Boole, 8 Shannon, 17 Turing; German and English halves together, repetitions counted), 0 mismatches. Shelf in total: 190 quotations, 0 mismatches. Across the whole repository: 223 German and 61 English Kant quotations assigned to a source on disk, found verbatim; 0 mismatches; 285 verified A/B labels.
+
 ## 4. NOT YET FETCHED / MISSING (may not be quoted)
 
-1. **A/B marginal pagination** of the *Critique of Pure Reason* — no fetched file prints A/B page numbers (Hg2).
+1. ~~**A/B marginal pagination** of the *Critique of Pure Reason*~~ — fetched since 21 December 2026 and listed in § 3e; the A/B page numbers stand beside AA III / AA IV.
 2. **English of Friedrich Heinrich Jacobi's 1787 supplement** — no public-domain English translation fetched; the English rendering in Analytic § 8 is own translation, marked. (Jacobi's German text has been fetched since 20 December 2026 and is listed in § 3d.)
 3. **Georg Forster's and J. G. Herder's replies on race** (N3) — on the shelf since 20 December 2026 under `/workspace/kant-likeness/sources/critics/`, but not yet quoted in this repository.
 4. English for: *The Conflict of the Faculties*; *Races* (1775); *Teleological Principles* (1788); *Directions in Space* (1768); *The Metaphysics of Morals* (AA VI). Until then, own translation, marked.
 5. **Sources on artificial intelligence** (papers on language models, tokenization, attention, hallucination) — not yet fetched and verified for this repository; statements about AI procedures here are general descriptions, not quotations.
 6. **Quantum mechanics after 1925, entanglement, and Bell's theorem** — not fetched; what Aesthetic § 10.4 says about entanglement remains a general description without quotations. Classical thermodynamics (Clausius 1867, Boltzmann) and early quantum theory (Planck 1914, Einstein 1905, light quanta) have been fetched since 20 December 2026 and are listed in § 3d; the sources of non-Euclidean geometry, relativity, modern logic, and relativistic cosmology in § 3c. Also not fetched: Clausius's German memoir of 1865 and Planck's German *Vorlesungen über die Theorie der Wärmestrahlung*.
 7. **Frege, *Begriffsschrift* (1879)**, **Frege, *Über Sinn und Bedeutung*** pp. 37–50 and a public-domain English translation of it, **Weyl, *Space—Time—Matter***, and the German originals of Cantor, Dedekind, and Hilbert — not fetched or not included because of damaged OCR.
+8. **Gödel (1931)**, **Turing (1936/37)**, **Church (1936)**, and **Post (1936)** — not fetched (only faulty OCR copies or no openly licensed text); NOT YET FETCHED, not quoted.

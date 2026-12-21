@@ -40,13 +40,13 @@ kant={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     kant[os.path.basename(f)]=norm(open(f,encoding='utf-8').read())
 shelf_paths={}
-for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')):
+for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'computability/*.txt')):
     shelf_paths[os.path.basename(os.path.dirname(f))+'/'+os.path.basename(f)]=f
 shelf_norm={k:norm(open(v,encoding='utf-8').read()) for k,v in shelf_paths.items()}
 de_all=' '.join(v for k,v in kant.items() if k.startswith('de-'))
 en_all=' '.join(v for k,v in kant.items() if k.startswith('en-'))
 
-SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics)/[\w.\-]+\.txt)')
+SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics|computability)/[\w.\-]+\.txt)')
 L_RE=re.compile(r'\bL(\d+)(?:[\u2013-](\d+))?')
 
 def cite_after(t, end, limit=420):
@@ -200,4 +200,130 @@ print(f"Strings in quotation marks that are not quotations (terms, titles, instr
 print(f"A/B-like page tokens: {len(res['ab'])}")
 for x in res['ab']: print('  AB?', x['file'], x['hit'], '|', x['ctx'])
 json.dump(res, open(os.path.join(ROOT,'quote-check.json'),'w'), ensure_ascii=False, indent=1)
-sys.exit(1 if df or ef or sf else 0)
+
+# ---------------- A/B citation check (Hg2), added 21 December 2026 ----------------
+# Every A/B label placed beside an AA III / AA IV citation in the six chapter files is re-derived independently:
+# the passage is located by fast substring search (spaces and punctuation ignored; spelling folded for 1781 vs Akademie)
+# in krv-ab/de-krv-1787-B-aa03-Bpaginated.txt and krv-ab/de-krv-1781-A-dta-normalized.txt, and the page markers around it
+# must agree with the printed label. Labels that cannot be re-derived are reported.
+import sys as _sys
+_sys.path.insert(0, '/workspace/kant-likeness/ab-work')
+def _ab_check():
+    from abmap import AF, AFP, BF, BFP, key, S3, S4
+    def sqmap(T,P):
+        o=[];pm=[];prev=None
+        for ch,p in zip(T,P):
+            if ch==prev: continue
+            o.append(ch); pm.append(p); prev=ch
+        return ''.join(o),pm
+    A2,A2P=sqmap(AF,AFP)
+    def k2(s):
+        s=key(s).replace('j','i')
+        return re.sub(r'(.)\1+', r'\1', s)
+    def fa(T,s):
+        r=[]; i=T.find(s)
+        while i>=0 and len(r)<30: r.append(i); i=T.find(s,i+1)
+        return r
+    def pages_of(P,h,n):
+        return P[h][1], P[min(h+n-1,len(P)-1)][1]
+    LAB=re.compile(r'AA (III|IV) (\d{3})(?::(\d{2}|FN\d*))?(?:[\u2013-](?:\d{3}:)?(\d{2}))?((?:, \d{3}:\d{2}(?:[\u2013-]\d{2})?|, L\d+(?:[\u2013-]\d+)?|, \d+| FN| footnote)*); ((?:A [0-9]+(?:/[0-9]+)?(?:/B (?:[0-9]+|[IVXLC]+)(?:/[0-9]+)?)?)|(?:B (?:[0-9]+|[IVXLC]+)(?:/[0-9]+)?))(?![\w/])')
+    out=[]
+    for f in ['00-vorrede/vorrede.md','01-aesthetik/aesthetik.md','02-analytik/analytik.md','03-dialektik/dialektik.md','04-methodenlehre/methodenlehre.md','ARCHITEKTONIK.md']:
+        t=open(os.path.join(ROOT,f),encoding='utf-8').read()
+        for m in LAB.finditer(t):
+            vol=m.group(1); pg=int(m.group(2)); l1=m.group(3); l2=m.group(4); label=m.group(6)
+            if vol=='IV' and pg>=253: continue
+            pre=t[max(0,m.start()-400):m.start()]
+            k=max(pre.rfind('\u201c'), pre.rfind('"'))
+            q=None; qkind=None
+            if k!=-1 and '\n\n' not in pre[k:]:
+                if pre[k]=='\u201c':
+                    o=pre.rfind('\u201e',0,k); q=pre[o+1:k] if o!=-1 else None; qkind='de'
+                else:
+                    o=pre.rfind('"',0,k); q=pre[o+1:k] if o!=-1 else None; qkind='en'
+            # seed text
+            S=S3 if vol=='III' else S4
+            seed=''
+            Lm=re.search(r'L(\d+)', m.group(5) or '')
+            if l1 and not l1.startswith('FN'):
+                a=int(l1); b=int(l2) if l2 and l2.isdigit() else a
+                if b<a: b=a
+                seed=' '.join(r[4] for r in S if r[2]==pg and r[3] and r[3].isdigit() and a<=int(r[3])<=b)
+            elif l1:
+                seed=' '.join(r[4] for r in S if r[2]==pg and r[3]==l1)
+            cands=[]
+            if qkind=='de' and q: cands.append(q)
+            if seed: cands.append(seed)
+            if Lm:
+                L0=int(Lm.group(1)); cands += [' '.join(re.sub(r'^AA (?:III|IV) [0-9]+(?: FN)? \| \*?\)? ?','',r[4]) for r in S[L0-1:L0-1+n] if not r[4].startswith('===')) for n in (1,2,3)]
+            want_a=re.findall(r'A ([0-9]+(?:/[0-9]+)?)', label)
+            want_b=re.findall(r'B ((?:[0-9]+|[IVXLC]+)(?:/[0-9]+)?)', label)
+            ok_b = None; ok_a = None
+            if vol=='III':
+                ok_b=False
+                for txt in cands:
+                    s=key(txt)
+                    if len(s)<6: continue
+                    for h in fa(BF,s):
+                        p1,p2=pages_of(BFP,h,len(s))
+                        aa=BFP[h][2] or ''
+                        am=re.match(r'AA III (\d+)', aa)
+                        if not am or int(am.group(1))!=pg: continue
+                        got=p1 if p1==p2 else p1+'/'+p2
+                        if want_b and got==want_b[0]: ok_b=True
+                    if ok_b: break
+                if not ok_b and ('FN' in m.group(0).split(';')[0] or 'footnote' in m.group(0).split(';')[0]):
+                    # footnote: the quoted words must occur inside the footnote lines of that AA page, on the labelled B page
+                    fn=[i for i,p in enumerate(BFP) if 6859<=p[0]<=6860 or (p[2]=='AA III %d FN'%pg)]
+                    for txt in cands:
+                        s=key(txt)
+                        if len(s)<6: continue
+                        for h in fa(BF,s):
+                            if h in fn or any(abs(h-x)<len(s)+5 for x in fn):
+                                p1,p2=pages_of(BFP,h,len(s))
+                                got=p1 if p1==p2 else p1+'/'+p2
+                                if want_b and got==want_b[0]: ok_b=True
+            if want_a:
+                ok_a=False
+                for txt in cands:
+                    s=k2(txt)
+                    if len(s)<10: continue
+                    hs=fa(A2,s)
+                    for h in hs:
+                        p1,p2=pages_of(A2P,h,len(s))
+                        got=p1 if p1==p2 else p1+'/'+p2
+                        if got==want_a[0]: ok_a=True
+                    if ok_a: break
+                    # partial: long suffix or prefix uniquely on the wanted page
+                    for txt2 in [s]:
+                        for kk in range(len(s)-1,24,-1):
+                            hh=fa(A2,s[len(s)-kk:])
+                            if hh:
+                                if len(hh)==1:
+                                    p1,p2=pages_of(A2P,hh[0],kk)
+                                    got=p1 if p1==p2 else p1+'/'+p2
+                                    if got==want_a[0] or (want_a[0].split('/')[0]==p1) or (want_a[0].split('/')[-1]==p2): ok_a=True
+                                break
+                        if ok_a: break
+                        for kk in range(len(s)-1,24,-1):
+                            hh=fa(A2,s[:kk])
+                            if hh:
+                                if len(hh)==1:
+                                    p1,p2=pages_of(A2P,hh[0],kk)
+                                    if want_a[0].split('/')[0]==p1 or want_a[0]==p1: ok_a=True
+                                break
+                    if ok_a: break
+            ok = (ok_b is not False) and (ok_a is not False)
+            out.append({'file':f,'cite':m.group(0)[:60],'label':label,'ok':ok,'B':ok_b,'A':ok_a})
+    return out
+try:
+    _ab=_ab_check()
+except Exception as e:
+    _ab=[{'file':'-','cite':'checker error: %r'%e,'label':'','ok':False}]
+_bad=[x for x in _ab if not x['ok']]
+print(f"A/B citations checked against krv-ab/: {len(_ab)}, not re-derived: {len(_bad)}")
+for x in _bad: print('  AB MISS', x['file'], x['cite'], '|', x['label'], 'B:', x.get('B'), 'A:', x.get('A'))
+
+sys.exit(1 if df or ef or sf or _bad else 0)
+
+
