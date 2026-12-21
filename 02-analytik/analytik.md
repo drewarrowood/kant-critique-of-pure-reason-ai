@@ -78,6 +78,134 @@ Daneben steht Jacobis Einwand, dessen Schriften für dieses Repositorium NOT YET
 
 Die Analytik zeigt, unter welchen Bedingungen das Gegebene zu einem Gegenstand der Erfahrung wird: durch Begriffe, die in Urtheilen angewandt werden, durch die Einheit des „Ich denke“, durch Schemata, die Begriffe und Anschauungen vermitteln, und durch Grundsätze, die die Zeitverhältnisse bestimmen. Für die künstliche Intelligenz sind dies Maßstäbe, an denen ihre Leistungen zu prüfen sind, nicht Titel, die ihr schon zukommen. Wo die Vernunft über diese Bedingungen hinausgeht und das Unbedingte sucht, beginnt die Dialektik.
 
+## § 10. Die Analytik in Lean 4
+
+Die Datei [`lean/Analytik.lean`](../lean/README.md) formulirt vier Stücke der Analytik; sie ist geprüft wie die übrigen (Lean 4.37.1, ohne Fehler, ohne `sorry`, ohne `axiom`). Die allgemeinen Vorbehalte aus § 9 der Ästhetik gelten auch hier: Lean prüft Folgerungen aus Voraussetzungen, nicht die Voraussetzungen selbst.
+
+### 10.1 Vorstellung, Synthesis und Apperception
+
+```lean
+structure Representation (Content : Type) where
+  content : Content
+  intuition : IntuitionKind
+
+def human {C : Type} (c : C) : Representation C := ⟨c, IntuitionKind.derivativus⟩
+
+theorem human_representation_is_derived {C : Type} (c : C) :
+    (human c).intuition ≠ IntuitionKind.originarius := by
+  intro h; cases h
+
+structure Synthesis (Manifold Combined : Type) where
+  combine : List Manifold → Combined
+
+structure Apperception (Content : Type) where
+  subject : Nat
+  representations : List (Representation Content)
+  derived : ∀ r ∈ representations, r.intuition = IntuitionKind.derivativus
+```
+
+Die Vorstellung trägt die Angabe, welcher Art Anschauung sie angehört; die menschliche ist als abgeleitet (*intuitus derivativus*) bezeichnet und von der ursprünglichen unterschieden (Hd2). Die Synthesis ist als Function dargestellt, die ein Mannigfaltiges auf ein Verbundenes abbildet. Das ist ein Modell der *Form* der Verbindung, kein Beweis, daß ein Rechenwerk Synthesis im Sinne der Kritik vollzieht; die Verbindung ist eine Handlung, und eine Function ist nur ihre Spur. Die Apperception führt das Subject als Index. Der Index ist ein Zeichen für die Einheit des „Ich denke“, nicht die Einheit selbst: „Das: Ich denke, muß alle meine Vorstellungen begleiten können;“ (AA III 108:19, L3334).
+
+```lean
+structure ApperceptionArg where
+  GivenExperience : Prop
+  NecessaryCondition : Prop
+  given : GivenExperience
+  bridge : GivenExperience → NecessaryCondition
+
+theorem apperception_bridge_fails_if_counterexample (a : ApperceptionArg)
+    (counterexample : a.GivenExperience ∧ ¬ a.NecessaryCondition) :
+    ¬ (a.GivenExperience → a.NecessaryCondition) :=
+  fun h => counterexample.2 (h counterexample.1)
+```
+
+Das prüfbare Argument aus § 5 ist hier so gefaßt, daß Gegebenes, Bedingung und Brücke getrennt stehen. Die Gegenprobe sagt: giebt es ein System, das das Gegebene ohne die Bedingung leistet, so fällt die Brücke.
+
+### 10.2 Die Zweite Analogie und Hume
+
+```lean
+def apprehensionOfHouse : List (List Part) := [[Part.top, Part.bottom], [Part.bottom, Part.top]]
+
+theorem house_apprehension_reversible :
+    [Part.top, Part.bottom] ∈ apprehensionOfHouse ∧ [Part.bottom, Part.top] ∈ apprehensionOfHouse := by
+  constructor <;> decide
+
+def objectiveShipOrder : List Position := [Position.upstream, Position.downstream]
+
+theorem ship_succession_irreversible :
+    objectiveShipOrder ≠ [Position.downstream, Position.upstream] := by
+  intro h; cases h
+```
+
+Das Haus kann von oben nach unten oder von unten nach oben aufgefaßt werden; die Auffassung ist umkehrbar. Beim Schiff, das den Strom hinabfährt, ist die Folge im Gegenstande nicht umkehrbar. Die bloße Wahrnehmung zeigt nur die Auffassung: „es bleibt durch die bloße Wahrnehmung das objective Verhältniß der einander folgenden Erscheinungen unbestimmt.“ (AA III 167:26–28, L5383–5385).
+
+```lean
+structure CausalRule (Event : Type) where
+  precedes : Event → Event → Prop
+  asymmetric : ∀ a b, precedes a b → ¬ precedes b a
+
+theorem rule_fixes_order {E : Type} (r : CausalRule E) (a b : E) (h : r.precedes a b) :
+    ¬ r.precedes b a := r.asymmetric a b h
+
+structure SecondAnalogy where
+  GivenExperience : Prop
+  NecessaryCondition : Prop
+  given : GivenExperience
+  causalBridge : GivenExperience → NecessaryCondition
+```
+
+Eine Causalregel ist hier als Verhältniß dargestellt, das nicht umkehrbar ist; wo sie gilt, ist die Folge bestimmt. Daß die Erfahrung einer objectiven, unumkehrbaren Folge eine solche Regel *erfordert*, ist aber nicht bewiesen, sondern als Voraussetzung `causalBridge` geführt. Hier liegt die transscendentale Behauptung, und hier kann sie scheitern (R5).
+
+```lean
+structure CausalKnowledge where
+  general : Prop
+  particular : Nat → Prop
+
+theorem general_does_not_yield_particular :
+    ∃ k : CausalKnowledge, k.general ∧ ¬ k.particular 0 :=
+  ⟨someGeneralButNotThisLaw, trivial, fun h => h⟩
+
+theorem particular_law_not_derivable_from_general :
+    ¬ (∀ k : CausalKnowledge, k.general → k.particular 0) := by
+  intro h
+  exact h someGeneralButNotThisLaw trivial
+```
+
+Der allgemeine Grundsatz sagt, *daß* jede Veränderung eine Ursache habe; ein besonderes Gesetz sagt, *welche*. Das Modell zeigt: es giebt Fälle, in denen der allgemeine Satz gilt und ein bestimmtes Gesetz nicht. Die Zweite Analogie beantwortet also Humes Zweifel am allgemeinen Grundsatz, nicht die Frage nach den besonderen Gesetzen, und die Gewohnheit bleibt bei deren Auffindung im Spiel (Hu1).
+
+### 10.3 Widerlegung des Idealismus und das Noumenon
+
+```lean
+structure RefutationOfIdealism where
+  GivenExperience : Prop
+  NecessaryCondition : Prop
+  given : GivenExperience
+  permanenceBridge : GivenExperience → NecessaryCondition
+
+theorem permanent_outside (r : RefutationOfIdealism) : r.NecessaryCondition :=
+  r.permanenceBridge r.given
+
+def permanentInPerception : Permanent := ⟨ObjectKind.appearance⟩
+```
+
+Gegeben ist das empirisch bestimmte Bewußtsein meines Daseins in der Zeit; behauptet wird, daß es etwas Beharrliches in der Wahrnehmung außer mir erfordert. Die Brücke ist wiederum Voraussetzung. Das Beharrliche ist als *Erscheinung* bezeichnet, nicht als Ding an sich.
+
+```lean
+inductive Noumenon : Type where
+
+theorem noumenon_no_instance (n : Noumenon) : False := nomatch n
+
+theorem noumenon_not_thing_in_itself_known : ¬ Nonempty Noumenon :=
+  fun ⟨n⟩ => nomatch n
+```
+
+Das Noumenon ist als Typ ohne Constructor dargestellt: man kann von ihm sprechen, aber kein Exemplar aufweisen. Das entspricht seinem bloß negativen Gebrauch: „Der Begriff eines Noumenon ist also bloß ein Grenzbegriff, um die Anmaßung der Sinnlichkeit einzuschränken, und also nur von negativem Gebrauche.“ (AA III 211:34–36, L6957–6959). Jacobis Einwand, wie Dinge an sich die Sinnlichkeit afficiren können, wenn Causalität nur für Erscheinungen gilt, wird dadurch nicht beantwortet; er bleibt offen, und seine Schriften sind NOT YET FETCHED (R4). Das Modell hält nur fest, daß das Noumenon keine Causalrolle erhält.
+
+### 10.4 Anmerkung: die Analogien und die relativistische Gleichzeitigkeit
+
+Die neuere Physik (siehe § 10 der Ästhetik) hat die Gleichzeitigkeit an verschiedenen Orten vom Bezugssystem abhängig gemacht und die ursächliche Ordnung an den Lichtkegel gebunden. Für die Zweite Analogie folgt daraus nicht, daß eine objective Folge keine Regel erfordere; es folgt aber, daß die Ordnung, die eine Regel festlegt, nicht für alle Beobachter dieselbe zeitliche Reihenfolge sein muß. Für raumartig getrennte Ereignisse giebt es keine absolute Reihenfolge, und eine Causalregel darf sie nicht verbinden. Die Dritte Analogie, die Wechselwirkung als Zugleichsein der Substanzen behandelt, muß entsprechend so gelesen werden, daß das Zugleichsein nicht als allgemeine, vom Beobachter unabhängige Gleichzeitigkeit verstanden wird. Die Quellen der Physik sind NOT YET FETCHED; dies sind allgemeine Beschreibungen.
+
+
 ---
 
 # Analytic
@@ -152,6 +280,134 @@ Beside this stands Jacobi's objection, whose writings are NOT YET FETCHED for th
 ## § 9. Conclusion
 
 The Analytic shows under which conditions what is given becomes an object of experience: through concepts applied in judgments, through the unity of the "I think", through schemata that mediate concepts and intuitions, and through principles that determine the relations of time. For artificial intelligence these are standards against which its performances are to be tested, not titles that already belong to it. Where reason goes beyond these conditions and seeks the unconditioned, the Dialectic begins.
+
+## § 10. The Analytic in Lean 4
+
+The file [`lean/Analytik.lean`](../lean/README.md) formulates four pieces of the Analytic; it is checked like the others (Lean 4.37.1, no errors, no `sorry`, no `axiom`). The general reservations of § 9 of the Aesthetic apply here too: Lean checks inferences from premises, not the premises themselves.
+
+### 10.1 Representation, synthesis, and apperception
+
+```lean
+structure Representation (Content : Type) where
+  content : Content
+  intuition : IntuitionKind
+
+def human {C : Type} (c : C) : Representation C := ⟨c, IntuitionKind.derivativus⟩
+
+theorem human_representation_is_derived {C : Type} (c : C) :
+    (human c).intuition ≠ IntuitionKind.originarius := by
+  intro h; cases h
+
+structure Synthesis (Manifold Combined : Type) where
+  combine : List Manifold → Combined
+
+structure Apperception (Content : Type) where
+  subject : Nat
+  representations : List (Representation Content)
+  derived : ∀ r ∈ representations, r.intuition = IntuitionKind.derivativus
+```
+
+A representation carries an indication of the kind of intuition to which it belongs; the human kind is labelled derived (*intuitus derivativus*) and distinguished from the original (Hd2). Synthesis is represented as a function mapping a manifold to a combined result. This is a model of the *form* of combination, not a proof that a computing machine performs synthesis in the sense of the Critique; combination is an act, and a function is only its trace. Apperception carries the subject as an index. The index is a sign of the unity of the "I think", not the unity itself: "The “I think” must accompany all my representations, for otherwise" (Meiklejohn, `en-krv-meiklejohn-pg4280.txt`, L4226; German AA III 108:19, L3334).
+
+```lean
+structure ApperceptionArg where
+  GivenExperience : Prop
+  NecessaryCondition : Prop
+  given : GivenExperience
+  bridge : GivenExperience → NecessaryCondition
+
+theorem apperception_bridge_fails_if_counterexample (a : ApperceptionArg)
+    (counterexample : a.GivenExperience ∧ ¬ a.NecessaryCondition) :
+    ¬ (a.GivenExperience → a.NecessaryCondition) :=
+  fun h => counterexample.2 (h counterexample.1)
+```
+
+The testable argument of § 5 is framed here so that given, condition, and bridge stand separately. The counter-test says: if there is a system that achieves the given without the condition, the bridge falls.
+
+### 10.2 The Second Analogy and Hume
+
+```lean
+def apprehensionOfHouse : List (List Part) := [[Part.top, Part.bottom], [Part.bottom, Part.top]]
+
+theorem house_apprehension_reversible :
+    [Part.top, Part.bottom] ∈ apprehensionOfHouse ∧ [Part.bottom, Part.top] ∈ apprehensionOfHouse := by
+  constructor <;> decide
+
+def objectiveShipOrder : List Position := [Position.upstream, Position.downstream]
+
+theorem ship_succession_irreversible :
+    objectiveShipOrder ≠ [Position.downstream, Position.upstream] := by
+  intro h; cases h
+```
+
+The house can be apprehended from top to bottom or from bottom to top; apprehension is reversible. For the ship sailing down the stream, the succession in the object is not reversible. Mere perception shows only the apprehension: "In other words, the objective relation of the successive phenomena remains quite undetermined by means of mere perception." (Meiklejohn, `en-krv-meiklejohn-pg4280.txt`, L6564–6565; German AA III 167:26–28, L5383–5385).
+
+```lean
+structure CausalRule (Event : Type) where
+  precedes : Event → Event → Prop
+  asymmetric : ∀ a b, precedes a b → ¬ precedes b a
+
+theorem rule_fixes_order {E : Type} (r : CausalRule E) (a b : E) (h : r.precedes a b) :
+    ¬ r.precedes b a := r.asymmetric a b h
+
+structure SecondAnalogy where
+  GivenExperience : Prop
+  NecessaryCondition : Prop
+  given : GivenExperience
+  causalBridge : GivenExperience → NecessaryCondition
+```
+
+A causal rule is represented here as a relation that is not reversible; where it holds, the succession is determined. But that the experience of an objective, irreversible succession *requires* such a rule is not proved; it is carried as the hypothesis `causalBridge`. Here lies the transcendental claim, and here it can fail (R5).
+
+```lean
+structure CausalKnowledge where
+  general : Prop
+  particular : Nat → Prop
+
+theorem general_does_not_yield_particular :
+    ∃ k : CausalKnowledge, k.general ∧ ¬ k.particular 0 :=
+  ⟨someGeneralButNotThisLaw, trivial, fun h => h⟩
+
+theorem particular_law_not_derivable_from_general :
+    ¬ (∀ k : CausalKnowledge, k.general → k.particular 0) := by
+  intro h
+  exact h someGeneralButNotThisLaw trivial
+```
+
+The general principle says *that* every change has a cause; a particular law says *which*. The model shows: there are cases in which the general statement holds and a particular law does not. The Second Analogy therefore answers Hume's doubt about the general principle, not the question of particular laws, and custom remains in play in finding them (Hu1).
+
+### 10.3 The Refutation of Idealism and the noumenon
+
+```lean
+structure RefutationOfIdealism where
+  GivenExperience : Prop
+  NecessaryCondition : Prop
+  given : GivenExperience
+  permanenceBridge : GivenExperience → NecessaryCondition
+
+theorem permanent_outside (r : RefutationOfIdealism) : r.NecessaryCondition :=
+  r.permanenceBridge r.given
+
+def permanentInPerception : Permanent := ⟨ObjectKind.appearance⟩
+```
+
+Given is the empirically determined consciousness of my existence in time; claimed is that it requires something permanent in perception outside me. The bridge is again a hypothesis. The permanent is labelled an *appearance*, not a thing in itself.
+
+```lean
+inductive Noumenon : Type where
+
+theorem noumenon_no_instance (n : Noumenon) : False := nomatch n
+
+theorem noumenon_not_thing_in_itself_known : ¬ Nonempty Noumenon :=
+  fun ⟨n⟩ => nomatch n
+```
+
+The noumenon is represented as a type without a constructor: one can speak of it, but exhibit no instance. This corresponds to its merely negative use: "The conception of a noumenon is therefore merely a limitative conception and therefore only of negative use." (Meiklejohn, L8279–8280; German AA III 211:34–36, L6957–6959). Jacobi's objection — how things in themselves can affect sensibility if causality holds only for appearances — is not answered thereby; it remains open, and his writings are NOT YET FETCHED (R4). The model records only that the noumenon receives no causal role.
+
+### 10.4 Remark: the Analogies and relativistic simultaneity
+
+Modern physics (see § 10 of the Aesthetic) has made simultaneity at different places dependent on the frame of reference and bound the causal order to the light-cone. For the Second Analogy it does not follow that an objective succession requires no rule; but it does follow that the order fixed by a rule need not be the same temporal sequence for all observers. For spacelike separated events there is no absolute sequence, and a causal rule may not connect them. The Third Analogy, which treats interaction as the simultaneity of substances, must accordingly be read so that simultaneity is not understood as a universal simultaneity independent of the observer. The sources of physics are NOT YET FETCHED; these are general descriptions.
+
 
 ---
 

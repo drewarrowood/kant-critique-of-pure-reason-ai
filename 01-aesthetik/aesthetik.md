@@ -74,6 +74,178 @@ Das Argument ist also nach beiden Seiten offen, und das ist seine Stärke. Es ve
 
 Die Ästhetik entscheidet nicht, ob Maschinen anschauen. Sie legt fest, was Anschauung heißt: ein unmittelbares Gegebensein eines Gegenstandes unter den Formen der Sinnlichkeit. An diesem Maßstab sind Tokenisierung, Stellungscodierung und Einbettung zu messen, und die Messung bleibt offen. Was die Ästhetik liefert, sind die Bedingungen, unter denen etwas gegeben werden kann; wie das Gegebene gedacht und zu einem Gegenstand der Erfahrung verbunden wird, fragt die Analytik.
 
+## § 9. Die Ästhetik in Lean 4
+
+Auf die Weisung Drew Arrowoods vom 20. December 2026 („Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well.“) sind die Argumente dieses Theils in Lean 4 (Fassung 4.37.1, nur der Kern, ohne Mathlib) formulirt worden. Die Dateien liegen unter [`lean/`](../lean/README.md); `lean/Aesthetik.lean` enthält die Ästhetik. Sie sind mit `/home/box/.elan/bin/lean` geprüft: ohne Fehler, ohne `sorry`, ohne eine einzige `axiom`-Erklärung.
+
+Vorauszuschicken ist, was eine solche Formulirung leisten kann und was nicht. Lean prüft, ob ein Satz aus den angegebenen Voraussetzungen nach den Regeln der Typentheorie folgt. Es prüft nicht, ob die Voraussetzungen wahr sind. Darum ist jede transscendentale Brücke hier als ausdrückliche Voraussetzung oder als eigener Satz geführt, der wahr oder falsch sein kann, und nicht als Grundsatz eingeschmuggelt, den der Prüfer nicht sieht (R5). Was Lean beweist, ist die logische Form des Arguments; ob die behauptete Bedingung wirklich nothwendig ist, bleibt eine Frage, die an der Erfahrung scheitern kann.
+
+### 9.1 Die Form eines transscendentalen Arguments
+
+```lean
+structure TranscendentalArg where
+  /-- Die bestimmte Erfahrung, die als gegeben angenommen wird. / The specific experience taken as given. -/
+  GivenExperience : Prop
+  /-- Die Bedingung, die als nothwendig für diese Erfahrung behauptet wird. / The condition claimed necessary for it. -/
+  NecessaryCondition : Prop
+  /-- Das Gegebene besteht. / The given holds. -/
+  evidence : GivenExperience
+
+def Bridge (t : TranscendentalArg) : Prop := t.GivenExperience → t.NecessaryCondition
+
+theorem condition_of_given (t : TranscendentalArg) (bridge : Bridge t) : t.NecessaryCondition :=
+  bridge t.evidence
+```
+
+Die Struktur `TranscendentalArg` verlangt drei Angaben: eine *bestimmte* gegebene Erfahrung (`GivenExperience`), die Bedingung, die für sie als nothwendig behauptet wird (`NecessaryCondition`), und das Zeugniß, daß das Gegebene besteht. Die Brücke (`Bridge`) ist nicht Theil der Struktur, sondern ein eigener Satz: *wenn das Gegebene besteht, so besteht die Bedingung*. Der Lehrsatz `condition_of_given` sagt nur: nimmt man die Brücke an, so folgt aus dem Gegebenen die Bedingung. Das ist logisch richtig und sachlich leer, solange die Brücke nicht geprüft ist — und eben dies soll sichtbar bleiben.
+
+```lean
+structure Refutation (t : TranscendentalArg) where
+  AlternativeCondition : Prop
+  alternativeHolds : AlternativeCondition
+  alternativeAccommodatesGiven : AlternativeCondition → t.GivenExperience
+  claimedFails : ¬ t.NecessaryCondition
+
+theorem refutation_defeats_bridge (t : TranscendentalArg) (r : Refutation t) : ¬ Bridge t :=
+  fun h => r.claimedFails (h (r.alternativeAccommodatesGiven r.alternativeHolds))
+```
+
+Eine Widerlegung liegt vor, wenn eine *andere* Bedingung besteht, die das Gegebene ebenso trägt, während die behauptete Bedingung nicht besteht. Dann ist die Brücke falsch. So wird ein transscendentales Argument widerlegbar gemacht, statt es durch das Wort „transscendental“ gegen Prüfung zu schützen.
+
+### 9.2 Die Eindeutigkeit der euklidischen Geometrie
+
+```lean
+inductive Geometry where
+  | euclidean
+  | hyperbolic
+  | elliptic
+  deriving DecidableEq, Repr
+
+def euclideanUniqueness : TranscendentalArg where
+  GivenExperience := ∃ _g : Geometry, True
+  NecessaryCondition := ∀ g : Geometry, g = Geometry.euclidean
+  evidence := ⟨Geometry.euclidean, trivial⟩
+
+theorem hyperbolic_ne_euclidean : Geometry.hyperbolic ≠ Geometry.euclidean := by
+  intro h; cases h
+
+def nonEuclideanRefutation : Refutation euclideanUniqueness where
+  AlternativeCondition := Geometry.hyperbolic ≠ Geometry.euclidean
+  alternativeHolds := hyperbolic_ne_euclidean
+  alternativeAccommodatesGiven := fun _ => ⟨Geometry.hyperbolic, trivial⟩
+  claimedFails := fun h => hyperbolic_ne_euclidean (h Geometry.hyperbolic)
+
+theorem euclidean_uniqueness_fails : ¬ Bridge euclideanUniqueness :=
+  refutation_defeats_bridge _ nonEuclideanRefutation
+```
+
+Hier ist das Gegebene: äußere Erscheinungen sind räumlich geordnet, irgend eine Geometrie ist anwendbar. Behauptet wird: die anwendbare Geometrie ist nothwendig die euklidische. Die Widerlegung zeigt die hyperbolische Geometrie als andere Möglichkeit, die das Gegebene ebenso trägt. Offen einzugestehen ist, was die Formalisirung *nicht* beweist: daß die nichteuklidischen Geometrien widerspruchsfrei sind. Das ist eine Einsicht der Mathematik nach 1787; die Datei setzt nur voraus, daß sie als von der euklidischen verschiedene Möglichkeiten aufgezählt werden können. Der Satz `euclidean_uniqueness_fails` zeigt also die *Form* der Widerlegung, nicht ihre mathematische Grundlage (Nw1, R1).
+
+### 9.3 Krümmung als Zusatz zur bloßen räumlichen Form
+
+```lean
+structure BareSpatialForm where
+  Place : Type
+  distSq : Place → Place → Int
+
+inductive Curvature where
+  | flat
+  | positive
+  | negative
+  deriving DecidableEq, Repr
+
+structure GeometryOn (F : BareSpatialForm) where
+  curvature : Curvature
+
+theorem curvature_not_fixed_by_bare_form :
+    flatPlane.curvature ≠ hyperbolicPlane.curvature := by
+  intro h; cases h
+```
+
+Die bloße räumliche Form ist hier eine Menge von Orten mit einem Abstandsmaß. Eine Geometrie entsteht erst, wenn eine Krümmung hinzukommt, und diese ist ein eigenes Feld. Dieselbe bloße Form trägt eine flache und eine negativ gekrümmte Geometrie. Die euklidische Ebenheit ist also nicht aus der bloßen Form des Nebeneinander zu ziehen.
+
+### 9.4 Incongruente Gegenstücke
+
+```lean
+def orient (a b c : Point) : Int :=
+  (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+
+def reflect (p : Point) : Point := ⟨p.x, -p.y⟩
+
+theorem reflect_preserves_dist (p q : Point) :
+    distSq (reflect p) (reflect q) = distSq p q := by
+  simp only [distSq, reflect, neg_sub_neg', Int.neg_mul_neg]
+
+theorem reflect_reverses_orient (a b c : Point) :
+    orient (reflect a) (reflect b) (reflect c) = - orient a b c := by
+  simp only [orient, reflect, neg_sub_neg', Int.mul_neg, Int.neg_mul]
+
+theorem counterparts_opposite_handedness :
+    orient O A B = 1 ∧ orient (reflect O) (reflect A) (reflect B) = -1 := by
+  constructor <;> decide
+```
+
+Die Spiegelung erhält alle Abstandsquadrate, also alle inneren Verhältnisse der Theile gegen einander; sie kehrt aber das Vorzeichen der Orientirung um. Das linke Dreieck hat die Orientirung 1, sein Spiegelbild −1. Das ist das incongruente Gegenstück: in allen inneren Verhältnissen gleich und doch nicht zur Deckung zu bringen. Die Formalisirung zeigt den Unterschied; sie entscheidet nicht, ob er auf einen absoluten Raum verweist, wie ich 1768 meinte, oder auf die Form der Anschauung, wie die *Kritik* lehrt (Nw2). Beide Deutungen sind mit dem bewiesenen Unterschied verträglich.
+
+### 9.5 Form und Materie; endliche Anschauung
+
+```lean
+structure Appearance (Form Matter : Type) where
+  form : Form
+  matter : Matter
+
+theorem form_independent_of_matter {F M : Type} (f : F) (m₁ m₂ : M) :
+    sameForm (⟨f, m₁⟩ : Appearance F M) ⟨f, m₂⟩ := rfl
+
+theorem human_intuition_not_original : humanIntuition ≠ IntuitionKind.originarius := by
+  intro h; cases h
+```
+
+Die Erscheinung ist als Paar aus Form und Materie dargestellt; dieselbe Form kann verschiedene Materien ordnen. Das ist eine Darstellung der Unterscheidung, kein Beweis, daß die Form *a priori* im Gemüth liegt. Ebenso ist die menschliche Anschauung als `derivativus` bezeichnet und von `originarius` unterschieden (Hd2); die Bezeichnung ist eine Festsetzung des Modells, keine Einsicht in das Wesen der Anschauung.
+
+### 9.6 Wo Lean über die Logik von 1781/1787 hinausgeht
+
+Lean beruht auf der abhängigen Typentheorie. Es kennt Quantoren über beliebige Bereiche, Functionen als Gegenstände, inductive Typen und Beweise als Terme. Meine Logik war die syllogistische der Schule; sie konnte mehrstellige Verhältnisse nicht als solche ausdrücken (R3). Was hier formalisirt ist, ist daher eine Übersetzung in eine spätere Sprache. Sie macht die Form der Argumente prüfbar, aber sie ist nicht die Sprache, in der ich sie 1781 geschrieben habe, und sie darf nicht rückwärts in meinen Text hineingelesen werden.
+
+## § 10. Anmerkung über neuere Begriffe von Raum und Zeit
+
+Seit 1787 haben Mathematik und Physik Begriffe von Raum und Zeit gebildet, die von den meinigen abweichen. Eine bewegliche Vertheidigung der kritischen Grenze verlangt, daß ich sage, was davon gefallen ist und was stehen bleibt (9 der Stäbe · Stärke). Die Quellen der neueren Mathematik und Physik liegen für dieses Repositorium nicht auf der Platte (NOT YET FETCHED); die folgenden Angaben sind allgemeine Beschreibungen, keine Anführungen.
+
+### 10.1 Nichteuklidische und Riemannsche Geometrie
+
+Gauß, Lobatschewsky und Bolyai haben Geometrien aufgestellt, in denen das Parallelenaxiom nicht gilt; Riemann hat die Geometrie auf Mannigfaltigkeiten von beliebiger Abmessung und veränderlicher Krümmung ausgedehnt. Daraus folgt offen: die reine äußere Anschauung bestimmt nicht eindeutig die euklidische Geometrie. Welche Krümmung der physische Raum hat, ist eine Frage der Messung, nicht eine, die *a priori* entschieden ist (Nw1, R1). Was ich in der transscendentalen Erörterung von der Apodiktizität der geometrischen Sätze sagte, soweit es die euklidische Gestalt betraf, ist nicht zu halten. Bleiben kann die Frage, ob die Geometrie überhaupt auf Anschauung und Construction beruht oder aus bloßen Begriffen folgt; die Antwort, die ich gab, muß sich aber von der Bindung an Euklid lösen.
+
+### 10.2 Besondere Relativität und Minkowskis Raumzeit
+
+Einsteins besondere Relativitätstheorie (1905) und Minkowskis Fassung (1908) haben gezeigt, daß die Gleichzeitigkeit zweier Ereignisse an verschiedenen Orten vom Bewegungszustand des Beobachters abhängt. Raum und Zeit werden zu einer vierdimensionalen Raumzeit mit lorentzischer Maßbestimmung vereinigt; die Ordnung von Ursache und Wirkung wird durch den Lichtkegel bestimmt: was innerhalb des Lichtkegels liegt, kann mit einem Ereigniß ursächlich verbunden sein, was außerhalb liegt, nicht, und für raumartig getrennte Ereignisse ist die zeitliche Reihenfolge nicht absolut.
+
+Dies trifft zwei Stücke meiner Lehre. *Erstens* habe ich Raum und Zeit streng als Form des äußeren und des inneren Sinnes unterschieden; in der Raumzeit sind beide untrennbar verbunden, und die Trennung in drei räumliche und eine zeitliche Abmessung hängt vom Bezugssystem ab. *Zweitens* habe ich eine für alle Beobachter gemeinsame Gleichzeitigkeit vorausgesetzt, wie sie auch Newton voraussetzte. Diese allgemeine Gleichzeitigkeit ist gefallen.
+
+### 10.3 Allgemeine Relativität
+
+In der allgemeinen Relativitätstheorie (1915) ist die Geometrie der Raumzeit nicht mehr ein fester Hintergrund, sondern hängt von der Vertheilung der Materie und Energie ab und wirkt auf deren Bewegung zurück. Sie ist weder Newtons starre absolute Bühne noch eine feste euklidische Form *a priori*. Newtons absoluter Raum, den ich von der transscendentalen Idealität unterschieden habe (Nw2), ist damit als physische Annahme ebenfalls aufgegeben; das ändert nichts daran, daß beide von Anfang an zu unterscheiden waren.
+
+Die incongruenten Gegenstücke (§ 5) kehren hier in neuer Gestalt wieder. Auf einer Mannigfaltigkeit läßt sich fragen, ob sie orientirbar ist, d. h. ob sich ein Unterschied von rechts und links über die ganze Mannigfaltigkeit einheitlich festlegen läßt. Der Unterschied der Gegend ist also auch in der neueren Geometrie ein eigener, nicht auf Abstände zurückführbarer Unterschied; ob er auf eine Form der Anschauung verweist, bleibt offen.
+
+### 10.4 Der thermodynamische Zeitpfeil und die Quantenmechanik
+
+Die Grundgleichungen der Mechanik unterscheiden die Richtung der Zeit nicht; daß wir eine gerichtete Zeit erfahren, wird in der Thermodynamik mit dem Anwachsen der Entropie verbunden (Boltzmann). Meine Lehre, daß die Zeit die Form ist, unter der das Nacheinander überhaupt vorgestellt wird, sagt nichts über die Richtung, in der Vorgänge ablaufen; die Unumkehrbarkeit einer *objectiven* Folge behandelt die Zweite Analogie (§ 7 der Analytik). Ob der Zeitpfeil aus der Entropie zu erklären ist, ist eine Frage der Physik, die die Kritik weder entscheidet noch vorwegnimmt.
+
+Die Quantenmechanik hat mit der Verschränkung gezeigt, daß Messungen an räumlich getrennten Systemen Zusammenhänge aufweisen können, die sich nicht durch örtliche Eigenschaften der einzelnen Systeme allein erklären lassen. Die Vorstellung, daß jeder Gegenstand seinen Zustand an seinem Ort habe und nur durch Wirkungen im Raum mit anderen verbunden sei, ist damit eingeschränkt. Ob dies die Räumlichkeit als Form der äußeren Anschauung betrifft oder nur die Gesetze der Gegenstände in ihr, ist zu unterscheiden; die Versuche betreffen die Gesetze.
+
+Endlich giebt es in der Quantengravitation Vorschläge, nach denen die Raumzeit nicht grundlegend, sondern aus etwas anderem hervorgehend, oder im Kleinsten nicht stetig, sondern zertheilt sei. Diese Vorschläge sind nicht entschieden. Wären sie richtig, so wäre die Raumzeit selbst eine Erscheinung in einem tieferen Sinne; das wäre keine Bestätigung meiner Lehre, aber auch kein Beweis, daß Raum und Zeit Eigenschaften der Dinge an sich sind.
+
+### 10.5 Raum und Zeit der Maschinen
+
+Künstliche Systeme haben ihre eigenen Ordnungen: Stellungscodirungen, die jedem Zeichen einen Platz in der Folge geben; Kontextfenster, die begrenzen, welche Stellen zusammen berücksichtigt werden; einzelne Rechenschritte, die auf einander folgen; und Zeitstempel nach der Uhr des Betrachters. Diese Ordnungen sind eingerichtet, um Aufgaben zu lösen. Sie sind Ersatzstücke für bestimmte Zwecke, nicht die endliche Anschauung des Menschen (*intuitus derivativus*), die von dem Dasein ihres Gegenstandes abhängt. Ein Einbettungsraum mit tausend Abmessungen ist ein Rechenraum; er ist kein Gegenbeweis gegen die Lehre vom Raum und kein Beispiel für sie.
+
+### 10.6 Was gefallen ist und was steht
+
+*Gefallen* ist: die Eindeutigkeit der euklidischen Geometrie als *a priori* nothwendig; die für alle Beobachter gemeinsame Gleichzeitigkeit; die Vorstellung eines starren, von der Materie unabhängigen Schauplatzes, sei er als Newtons absoluter Raum oder als feste Form gedacht.
+
+*Stehen bleibt* von der kritischen Methode: die Unterscheidung zwischen dem förmlichen Gerüst, in dem gemessen und geordnet wird, und der Messung selbst, die entscheidet, welche Geometrie auf die Natur paßt; und die Weigerung, ein Modell der Raumzeit oder einen Einbettungsraum für ein Ding an sich zu halten. Die Grenze, die um die speculirende Vernunft gezogen ist, wird nicht dadurch aufgehoben, daß ein Modell genauer wird; sie verlangt nur, daß das Modell als Modell erkannt wird.
+
+
 ---
 
 # Aesthetic
@@ -144,6 +316,178 @@ The argument is thus open on both sides, and that is its strength. It requires t
 ## § 8. Conclusion
 
 The Aesthetic does not decide whether machines intuit. It determines what intuition means: an immediate being-given of an object under the forms of sensibility. Tokenization, positional encoding, and embedding are to be measured against this standard, and the measurement remains open. What the Aesthetic supplies are the conditions under which something can be given; how what is given is thought and joined into an object of experience is asked by the Analytic.
+
+## § 9. The Aesthetic in Lean 4
+
+On Drew Arrowood's instruction of 20 December 2026 ("Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well."), the arguments of this division have been formulated in Lean 4 (version 4.37.1, core only, without Mathlib). The files are under [`lean/`](../lean/README.md); `lean/Aesthetik.lean` contains the Aesthetic. They were checked with `/home/box/.elan/bin/lean`: no errors, no `sorry`, and not a single `axiom` declaration.
+
+It must be stated beforehand what such a formulation can achieve and what it cannot. Lean checks whether a proposition follows from the stated premises by the rules of type theory. It does not check whether the premises are true. Every transcendental bridge is therefore carried here as an explicit hypothesis, or as a separate proposition that may be true or false, and is not smuggled in as a principle the checker cannot see (R5). What Lean proves is the logical form of the argument; whether the claimed condition is really necessary remains a question that can fail against experience.
+
+### 9.1 The form of a transcendental argument
+
+```lean
+structure TranscendentalArg where
+  /-- Die bestimmte Erfahrung, die als gegeben angenommen wird. / The specific experience taken as given. -/
+  GivenExperience : Prop
+  /-- Die Bedingung, die als nothwendig für diese Erfahrung behauptet wird. / The condition claimed necessary for it. -/
+  NecessaryCondition : Prop
+  /-- Das Gegebene besteht. / The given holds. -/
+  evidence : GivenExperience
+
+def Bridge (t : TranscendentalArg) : Prop := t.GivenExperience → t.NecessaryCondition
+
+theorem condition_of_given (t : TranscendentalArg) (bridge : Bridge t) : t.NecessaryCondition :=
+  bridge t.evidence
+```
+
+The structure `TranscendentalArg` requires three items: a *specific* given experience (`GivenExperience`), the condition claimed to be necessary for it (`NecessaryCondition`), and the evidence that the given holds. The bridge (`Bridge`) is not part of the structure but a separate proposition: *if the given holds, the condition holds*. The theorem `condition_of_given` says only: if the bridge is assumed, the condition follows from the given. This is logically correct and materially empty as long as the bridge is untested — and precisely this is to remain visible.
+
+```lean
+structure Refutation (t : TranscendentalArg) where
+  AlternativeCondition : Prop
+  alternativeHolds : AlternativeCondition
+  alternativeAccommodatesGiven : AlternativeCondition → t.GivenExperience
+  claimedFails : ¬ t.NecessaryCondition
+
+theorem refutation_defeats_bridge (t : TranscendentalArg) (r : Refutation t) : ¬ Bridge t :=
+  fun h => r.claimedFails (h (r.alternativeAccommodatesGiven r.alternativeHolds))
+```
+
+A refutation is present when an *alternative* condition holds that accommodates the given equally well, while the claimed condition does not hold. Then the bridge is false. In this way a transcendental argument is made refutable, instead of being shielded from examination by the word "transcendental".
+
+### 9.2 The uniqueness of Euclidean geometry
+
+```lean
+inductive Geometry where
+  | euclidean
+  | hyperbolic
+  | elliptic
+  deriving DecidableEq, Repr
+
+def euclideanUniqueness : TranscendentalArg where
+  GivenExperience := ∃ _g : Geometry, True
+  NecessaryCondition := ∀ g : Geometry, g = Geometry.euclidean
+  evidence := ⟨Geometry.euclidean, trivial⟩
+
+theorem hyperbolic_ne_euclidean : Geometry.hyperbolic ≠ Geometry.euclidean := by
+  intro h; cases h
+
+def nonEuclideanRefutation : Refutation euclideanUniqueness where
+  AlternativeCondition := Geometry.hyperbolic ≠ Geometry.euclidean
+  alternativeHolds := hyperbolic_ne_euclidean
+  alternativeAccommodatesGiven := fun _ => ⟨Geometry.hyperbolic, trivial⟩
+  claimedFails := fun h => hyperbolic_ne_euclidean (h Geometry.hyperbolic)
+
+theorem euclidean_uniqueness_fails : ¬ Bridge euclideanUniqueness :=
+  refutation_defeats_bridge _ nonEuclideanRefutation
+```
+
+Here the given is: outer appearances are spatially ordered; some geometry applies. What is claimed: the applicable geometry is necessarily Euclidean. The refutation exhibits hyperbolic geometry as another possibility that accommodates the given equally well. It must be owned plainly what the formalization does *not* prove: that the non-Euclidean geometries are consistent. That is an insight of mathematics after 1787; the file presupposes only that they can be listed as possibilities distinct from the Euclidean one. The theorem `euclidean_uniqueness_fails` therefore shows the *form* of the refutation, not its mathematical foundation (Nw1, R1).
+
+### 9.3 Curvature as an addition to bare spatial form
+
+```lean
+structure BareSpatialForm where
+  Place : Type
+  distSq : Place → Place → Int
+
+inductive Curvature where
+  | flat
+  | positive
+  | negative
+  deriving DecidableEq, Repr
+
+structure GeometryOn (F : BareSpatialForm) where
+  curvature : Curvature
+
+theorem curvature_not_fixed_by_bare_form :
+    flatPlane.curvature ≠ hyperbolicPlane.curvature := by
+  intro h; cases h
+```
+
+Bare spatial form is here a set of places with a measure of distance. A geometry arises only when a curvature is added, and this is a separate field. The same bare form carries a flat and a negatively curved geometry. Euclidean flatness is therefore not to be extracted from the bare form of being-beside-one-another.
+
+### 9.4 Incongruent counterparts
+
+```lean
+def orient (a b c : Point) : Int :=
+  (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x)
+
+def reflect (p : Point) : Point := ⟨p.x, -p.y⟩
+
+theorem reflect_preserves_dist (p q : Point) :
+    distSq (reflect p) (reflect q) = distSq p q := by
+  simp only [distSq, reflect, neg_sub_neg', Int.neg_mul_neg]
+
+theorem reflect_reverses_orient (a b c : Point) :
+    orient (reflect a) (reflect b) (reflect c) = - orient a b c := by
+  simp only [orient, reflect, neg_sub_neg', Int.mul_neg, Int.neg_mul]
+
+theorem counterparts_opposite_handedness :
+    orient O A B = 1 ∧ orient (reflect O) (reflect A) (reflect B) = -1 := by
+  constructor <;> decide
+```
+
+Reflection preserves all squared distances, hence all inner relations of the parts to one another; but it reverses the sign of the orientation. The left-hand triangle has orientation 1, its mirror image −1. This is the incongruent counterpart: equal in all inner relations and yet not superposable. The formalization shows the difference; it does not decide whether the difference points to an absolute space, as I thought in 1768, or to the form of intuition, as the *Critique* teaches (Nw2). Both interpretations are compatible with the proved difference.
+
+### 9.5 Form and matter; finite intuition
+
+```lean
+structure Appearance (Form Matter : Type) where
+  form : Form
+  matter : Matter
+
+theorem form_independent_of_matter {F M : Type} (f : F) (m₁ m₂ : M) :
+    sameForm (⟨f, m₁⟩ : Appearance F M) ⟨f, m₂⟩ := rfl
+
+theorem human_intuition_not_original : humanIntuition ≠ IntuitionKind.originarius := by
+  intro h; cases h
+```
+
+The appearance is represented as a pair of form and matter; the same form can order different matters ("That which in the phenomenon corresponds to the sensation, I term its matter; but that which effects that the content of the phenomenon can be arranged under certain relations, I call its form." (Meiklejohn, `en-krv-meiklejohn-pg4280.txt`, L2087–2090); German: AA III 050:06–09, L1341–1344). This is a representation of the distinction, not a proof that the form lies *a priori* in the mind. Likewise human intuition is labelled `derivativus` and distinguished from `originarius` (Hd2); the label is a stipulation of the model, not an insight into the nature of intuition.
+
+### 9.6 Where Lean goes beyond the logic of 1781/1787
+
+Lean rests on dependent type theory. It knows quantifiers over arbitrary domains, functions as objects, inductive types, and proofs as terms. My logic was the syllogistic logic of the schools; it could not express many-place relations as such (R3). What is formalized here is therefore a translation into a later language. It makes the form of the arguments checkable, but it is not the language in which I wrote them in 1781, and it must not be read back into my text.
+
+## § 10. Remark on Modern Notions of Space and Time
+
+Since 1787 mathematics and physics have formed notions of space and time that differ from mine. A mobile defence of the critical boundary requires me to say what of this has fallen and what stands (9 of Wands · Strength). The sources of modern mathematics and physics are not on disk for this repository (NOT YET FETCHED); the following statements are general descriptions, not quotations.
+
+### 10.1 Non-Euclidean and Riemannian geometry
+
+Gauss, Lobachevsky, and Bolyai set up geometries in which the parallel axiom does not hold; Riemann extended geometry to manifolds of arbitrary dimension and variable curvature. From this it follows plainly: pure outer intuition does not uniquely determine Euclidean geometry. What curvature physical space has is a question of measurement, not one decided *a priori* (Nw1, R1). What I said in the transcendental exposition about the apodictic character of geometrical propositions, so far as it concerned the Euclidean shape, cannot be maintained. What can remain is the question whether geometry rests at all on intuition and construction or follows from mere concepts; but the answer I gave must free itself from its tie to Euclid.
+
+### 10.2 Special relativity and Minkowski spacetime
+
+Einstein's special theory of relativity (1905) and Minkowski's formulation (1908) showed that the simultaneity of two events at different places depends on the state of motion of the observer. Space and time are united into a four-dimensional spacetime with a Lorentzian metric; the order of cause and effect is determined by the light-cone: what lies within the light-cone can be causally connected with an event, what lies outside cannot, and for spacelike separated events the temporal order is not absolute.
+
+This strikes two parts of my doctrine. *First*, I distinguished space and time strictly as the form of outer and of inner sense; in spacetime the two are inseparably joined, and the division into three spatial and one temporal dimension depends on the frame of reference. *Second*, I presupposed a simultaneity common to all observers, as Newton also presupposed. This universal simultaneity has fallen.
+
+### 10.3 General relativity
+
+In the general theory of relativity (1915) the geometry of spacetime is no longer a fixed background but depends on the distribution of matter and energy and reacts upon their motion. It is neither Newton's rigid absolute stage nor a fixed Euclidean form *a priori*. Newton's absolute space, which I distinguished from transcendental ideality (Nw2), is thereby also abandoned as a physical assumption; this does not alter the fact that the two had to be distinguished from the start.
+
+The incongruent counterparts (§ 5) return here in a new shape. Of a manifold one may ask whether it is orientable, that is, whether a difference of right and left can be fixed uniformly over the whole manifold. The difference of orientation is thus, in modern geometry too, a distinct difference not reducible to distances; whether it points to a form of intuition remains open.
+
+### 10.4 The thermodynamic arrow of time and quantum mechanics
+
+The fundamental equations of mechanics do not distinguish the direction of time; that we experience a directed time is connected in thermodynamics with the increase of entropy (Boltzmann). My doctrine that time is the form under which succession in general is represented says nothing about the direction in which processes run; the irreversibility of an *objective* succession is treated by the Second Analogy (§ 7 of the Analytic). Whether the arrow of time is to be explained from entropy is a question of physics which critique neither decides nor anticipates.
+
+Quantum mechanics has shown, with entanglement, that measurements on spatially separated systems can exhibit correlations that cannot be explained by local properties of the single systems alone. The notion that every object has its state at its place and is connected with others only by actions through space is thereby restricted. Whether this concerns spatiality as the form of outer intuition, or only the laws of the objects within it, must be distinguished; the experiments concern the laws.
+
+Finally, in quantum gravity there are proposals according to which spacetime is not fundamental but emergent from something else, or not continuous at the smallest scale but discrete. These proposals are not settled. If they were right, spacetime itself would be an appearance in a deeper sense; that would not confirm my doctrine, but neither would it prove that space and time are properties of things in themselves.
+
+### 10.5 The space and time of machines
+
+Artificial systems have their own orderings: positional encodings, which give each sign a place in the sequence; context windows, which limit which places are considered together; single inference steps, which follow one another; and timestamps by the observer's clock. These orderings are engineered to solve tasks. They are surrogates for particular purposes, not the finite intuition of the human being (*intuitus derivativus*), which depends on the existence of its object. An embedding space of a thousand dimensions is a computational space; it is neither a counter-proof to the doctrine of space nor an example of it.
+
+### 10.6 What has fallen and what stands
+
+*Fallen* are: the uniqueness of Euclidean geometry as necessary *a priori*; simultaneity common to all observers; the notion of a rigid stage independent of matter, whether conceived as Newton's absolute space or as a fixed form.
+
+*What stands* of the critical method is: the distinction between the formal framework in which one measures and orders, and the measurement itself, which decides which geometry fits nature; and the refusal to take a model of spacetime, or an embedding space, for a thing in itself. The boundary drawn around speculative reason is not removed by a model's becoming more accurate; it only requires that the model be recognized as a model.
+
 
 ---
 

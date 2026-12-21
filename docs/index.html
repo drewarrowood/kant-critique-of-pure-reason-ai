@@ -22,10 +22,12 @@
 <h2 id="1-vorhaben">1. Vorhaben<a class="anchor" href="#1-vorhaben" aria-hidden="true">¶</a></h2>
 <p>Dieses Repositorium bereitet eine Prüfung der künstlichen Vernunft nach dem Plane der <em>Kritik der reinen Vernunft</em> (zweite Auflage 1787) vor. Es fragt nicht, was Maschinen leisten, sondern mit welchem Rechte sie etwas als Erkenntniß ausgeben: „Die Rechtslehrer, wenn sie von Befugnissen und Anmaßungen reden, unterscheiden in einem Rechtshandel die Frage über das, was Rechtens ist ( quid iuris ), von der, die die Thatsache angeht ( quid facti )“ (<em>de-krv-1787-B-aa03.txt</em>, AA III 099:15–17, L3017–3019). Die Thatsache, daß ein System fließend antwortet, ist noch kein Rechtsgrund für das, was es behauptet.</p>
 <p>Das Repositorium umfaßt die Architektonik (<a href="architektonik.html">ARCHITEKTONIK.md</a>), die bindenden Regeln (<a href="rules.html">RULES.md</a>) und das Quellenverzeichniß (<a href="sources.html">SOURCES.md</a>). Auf die Weisung Drew Arrowoods vom 20. December 2026 („Write it all.“) sind nun alle Haupttheile vollständig zweisprachig ausgeführt und an den Quellen geprüft: die <a href="vorrede.html">Vorrede</a>, die <a href="aesthetik.html">Transscendentale Ästhetik</a>, die <a href="analytik.html">Transscendentale Analytik</a>, die <a href="dialektik.html">Transscendentale Dialektik</a> und die <a href="methodenlehre.html">Transscendentale Methodenlehre</a>.</p>
+<p>Auf die weitere Weisung Drew Arrowoods vom 20. December 2026 („Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well.“) sind den vier Haupttheilen zweisprachige Abschnitte mit Formalisirungen in Lean 4 beigefügt (<a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai/blob/main/lean/README.md"><code>lean/</code></a>, geprüft mit Lean 4.37.1, ohne <code>sorry</code> und ohne <code>axiom</code>), und die Ästhetik enthält eine <a href="aesthetik.html">Anmerkung über neuere Begriffe von Raum und Zeit</a>. Siehe auch Vorrede § 7.</p>
 <hr>
 <h2 id="1-purpose">1. Purpose<a class="anchor" href="#1-purpose" aria-hidden="true">¶</a></h2>
 <p>This repository prepares an examination of artificial reason on the plan of the <em>Critique of Pure Reason</em> (second edition, 1787). It asks not what machines achieve, but by what right they put anything forward as knowledge: "Jurists, when they speak of rights and claims, distinguish in a cause the question of right (<em>quid juris</em>) from the question of fact (<em>quid facti</em>)" (own translation; the German is at <em>de-krv-1787-B-aa03.txt</em>, AA III 099:15–17, L3017–3019). The fact that a system answers fluently is not yet a title to what it asserts.</p>
 <p>The repository comprises the architectonic (<a href="architektonik.html">ARCHITEKTONIK.md</a>), the binding rules (<a href="rules.html">RULES.md</a>), and the source ledger (<a href="sources.html">SOURCES.md</a>). On Drew Arrowood's instruction of 20 December 2026 ("Write it all."), all main divisions are now written in full in both languages and verified against the sources: the <a href="vorrede.html">Preface</a>, the <a href="aesthetik.html">Transcendental Aesthetic</a>, the <a href="analytik.html">Transcendental Analytic</a>, the <a href="dialektik.html">Transcendental Dialectic</a>, and the <a href="methodenlehre.html">Transcendental Doctrine of Method</a>.</p>
+<p>On Drew Arrowood's further instruction of 20 December 2026 ("Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well."), bilingual sections with formalizations in Lean 4 have been added to the four main divisions (<a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai/blob/main/lean/README.md"><code>lean/</code></a>, checked with Lean 4.37.1, without <code>sorry</code> and without <code>axiom</code>), and the Aesthetic contains a <a href="aesthetik.html">Remark on Modern Notions of Space and Time</a>. See also Preface § 7.</p>
 <h2 id="2-kritisches-verfahren-9-der-staebe-staerke">2. Kritisches Verfahren: 9 der Stäbe · Stärke<a class="anchor" href="#2-kritisches-verfahren-9-der-staebe-staerke" aria-hidden="true">¶</a></h2>
 <p>Die Stärke dieses Sitzes ist die geordnete Selbstgesetzgebung der Vernunft und das Halten der kritischen Grenze, die um die speculirende Vernunft gezogen ist, damit sie bestehen könne; die Vertheidigung bewegt sich mit dem Angriff, dem sie antwortet. Sie verfehlt sich, wenn sie (a) zu einem starren Dogmatiker wird, der sich hinter Schulwörtern verbirgt, oder (b) zu einem nachgiebigen Moralisten, der die Pflicht in die heutige Behaglichkeit auflöst.</p>
 <p>Auf die künstliche Vernunft angewandt heißt dies: weder alles, was Maschinen thun, als bloße Rechnerei zu verwerfen, noch jede fließende Rede als Erkenntniß oder Bewußtsein gelten zu lassen. Jede Behauptung wird nach dem Grunde ihres Rechts gefragt.</p>
@@ -110,6 +112,10 @@
 <td><code>04-methodenlehre/methodenlehre.md</code></td>
 <td><strong>Transscendentale Methodenlehre / Doctrine of Method</strong> (ausgeführt, zweisprachig, geprüft)</td>
 </tr>
+<tr>
+<td><code>lean/</code></td>
+<td>Formalisirungen in Lean 4: <code>Aesthetik.lean</code>, <code>Analytik.lean</code>, <code>Dialektik.lean</code>, <code>Methodenlehre.lean</code>, <code>KrV.lean</code>, <code>check.sh</code>, <a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai/blob/main/lean/README.md">lean/README.md</a></td>
+</tr>
 </tbody>
 </table></div>
 <p>Die Quelldateien selbst werden nicht in dieses Repositorium kopiert; sie liegen auf der Arbeitsplatte unter <code>/workspace/kant-seed/sources/</code>.</p>
@@ -178,6 +184,10 @@
 <tr>
 <td><code>04-methodenlehre/methodenlehre.md</code></td>
 <td><strong>Transcendental Doctrine of Method</strong> (written, bilingual, verified)</td>
+</tr>
+<tr>
+<td><code>lean/</code></td>
+<td>Formalizations in Lean 4: <code>Aesthetik.lean</code>, <code>Analytik.lean</code>, <code>Dialektik.lean</code>, <code>Methodenlehre.lean</code>, <code>KrV.lean</code>, <code>check.sh</code>, <a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai/blob/main/lean/README.md">lean/README.md</a></td>
 </tr>
 </tbody>
 </table></div>

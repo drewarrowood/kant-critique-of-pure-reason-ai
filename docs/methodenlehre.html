@@ -13,7 +13,7 @@
 <nav class="site" aria-label="Inhalt / Contents"><a href="index.html">Übersicht · Overview</a><a href="vorrede.html">Vorrede · Preface</a><a href="aesthetik.html">Ästhetik · Aesthetic</a><a href="analytik.html">Analytik · Analytic</a><a href="dialektik.html">Dialektik · Dialectic</a><a href="methodenlehre.html" aria-current="page">Methodenlehre · Doctrine of Method</a><a href="architektonik.html">Architektonik · Architectonic</a><a href="rules.html">Regeln · Rules</a><a href="sources.html">Quellen · Sources</a><a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai">GitHub</a></nav>
 </div></header>
 <main>
-<div class="toc"><strong>Inhalt · Contents</strong><div class="cols"><ol><li><a href="#p1">§ 1. Die Disciplin der reinen Vernunft</a></li><li><a href="#p2">§ 2. Prüfung gegen die Hallucination</a></li><li><a href="#p3">§ 3. Der Kanon der reinen Vernunft</a></li><li><a href="#p4">§ 4. Die Architektonik</a></li><li><a href="#p5">§ 5. Der öffentliche Gebrauch der Vernunft</a></li><li><a href="#p6">§ 6. Beschluß der Kritik der künstlichen Vernunft</a></li></ol><ol><li><a href="#p1-2">§ 1. The Discipline of Pure Reason</a></li><li><a href="#p2-2">§ 2. Testing against hallucination</a></li><li><a href="#p3-2">§ 3. The Canon of Pure Reason</a></li><li><a href="#p4-2">§ 4. The Architectonic</a></li><li><a href="#p5-2">§ 5. The public use of reason</a></li><li><a href="#p6-2">§ 6. Conclusion of the critique of artificial reason</a></li></ol></div></div>
+<div class="toc"><strong>Inhalt · Contents</strong><div class="cols"><ol><li><a href="#p1">§ 1. Die Disciplin der reinen Vernunft</a></li><li><a href="#p2">§ 2. Prüfung gegen die Hallucination</a></li><li><a href="#p3">§ 3. Der Kanon der reinen Vernunft</a></li><li><a href="#p4">§ 4. Die Architektonik</a></li><li><a href="#p5">§ 5. Der öffentliche Gebrauch der Vernunft</a></li><li><a href="#p6">§ 6. Beschluß der Kritik der künstlichen Vernunft</a></li><li><a href="#p7">§ 7. Der Kanon in Lean 4</a></li></ol><ol><li><a href="#p1-2">§ 1. The Discipline of Pure Reason</a></li><li><a href="#p2-2">§ 2. Testing against hallucination</a></li><li><a href="#p3-2">§ 3. The Canon of Pure Reason</a></li><li><a href="#p4-2">§ 4. The Architectonic</a></li><li><a href="#p5-2">§ 5. The public use of reason</a></li><li><a href="#p6-2">§ 6. Conclusion of the critique of artificial reason</a></li><li><a href="#p7-2">§ 7. The Canon in Lean 4</a></li></ol></div></div>
 <h1 id="transscendentale-methodenlehre-transcendental-doctrine-of-method">Transscendentale Methodenlehre / Transcendental Doctrine of Method<a class="anchor" href="#transscendentale-methodenlehre-transcendental-doctrine-of-method" aria-hidden="true">¶</a></h1>
 <p><em>Kritik der reinen Vernunft aus dem Gesichtspunkte der künstlichen Intelligenz</em>
 <em>Critique of Pure Reason from an AI Point of View</em></p>
@@ -44,6 +44,49 @@
 <p>Die Freiheit des öffentlichen Gebrauchs verlangt, daß Behauptungen geprüft, bestritten und berichtigt werden können. Ein System, dessen Ausgaben als Autorität auftreten, ohne daß man nach ihrem Grunde fragen darf, wirkt der Aufklärung entgegen, auch wenn es richtige Antworten giebt. Und die Gehorsamsclausel erinnert daran, daß die Freiheit des Räsonnirens nicht die Freiheit ist, sich den Pflichten des anvertrauten Amtes zu entziehen.</p>
 <h2 id="p6">§ 6. Beschluß der Kritik der künstlichen Vernunft<a class="anchor" href="#p6" aria-hidden="true">¶</a></h2>
 <p>Die vier Haupttheile haben die künstliche Vernunft vor denselben Gerichtshof gestellt, vor den die menschliche Vernunft sich gestellt hat. Die Ästhetik fragte, ob einem System etwas gegeben wird; die Analytik, unter welchen Bedingungen das Gegebene gedacht und als Gegenstand erkannt wird; die Dialektik, welchem Schein die Vernunft verfällt, wenn sie über die Erfahrung hinausgeht; die Methodenlehre, durch welche Disciplin dieser Schein eingeschränkt wird. Keine dieser Fragen ist durch die Leistung der Maschinen entschieden. Sie bleiben offen, und sie sind so gestellt, daß sie an Befunden scheitern können. Darin besteht die Stärke der Kritik: die Grenze zu halten, indem sie sich mit dem Angriff bewegt, dem sie antwortet.</p>
+<h2 id="p7">§ 7. Der Kanon in Lean 4<a class="anchor" href="#p7" aria-hidden="true">¶</a></h2>
+<p>Die Datei <a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai/blob/main/lean/README.md"><code>lean/Methodenlehre.lean</code></a> formulirt die drei Stufen des Fürwahrhaltens aus dem Kanon; sie ist geprüft wie die übrigen (Lean 4.37.1, ohne Fehler, ohne <code>sorry</code>, ohne <code>axiom</code>).</p>
+<pre><code class="language-lean">structure HoldingForTrue where
+  subjectivelySufficient : Bool
+  objectivelySufficient : Bool
+  deriving DecidableEq, Repr
+
+def Meinen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = false ∧ h.objectivelySufficient = false
+
+def Glauben (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = false
+
+def Wissen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = true
+</code></pre>
+<p>Das Fürwahrhalten wird durch zwei Angaben bestimmt: ob es subjectiv zureichend ist (Überzeugung für mich selbst) und ob es objectiv zureichend ist (Gewißheit für jedermann). Daraus ergeben sich die drei Stufen: „drei Stufen: Meinen, Glauben und Wissen. Meinen ist ein mit Bewußtsein sowohl subjectiv, als objectiv unzureichendes Fürwahrhalten. Ist das letztere nur subjectiv zureichend und wird zugleich für objectiv unzureichend gehalten, so heißt es Glauben. Endlich heißt das sowohl subjectiv als objectiv zureichende Fürwahrhalten das Wissen.“ (AA III 533:01–05, L18022–18026).</p>
+<pre><code class="language-lean">theorem glauben_not_wissen (h : HoldingForTrue) : Glauben h → ¬ Wissen h := by
+  intro ⟨_, ho⟩ ⟨_, ho'⟩
+  rw [ho] at ho'; cases ho'
+
+theorem practical_belief_not_speculative_knowledge (b : PracticalBelief) : ¬ Wissen b.holding :=
+  glauben_not_wissen b.holding b.isGlauben
+
+theorem objective_ground_needed (h : HoldingForTrue) (hg : Glauben h) :
+    Wissen (addObjectiveGround h) ∧ h.objectivelySufficient = false :=
+  ⟨⟨hg.1, rfl⟩, hg.2⟩
+
+theorem room_for_belief_is_not_knowledge (h : HoldingForTrue)
+    (noObjectiveGround : h.objectivelySufficient = false) : ¬ Wissen h := by
+  intro ⟨_, ho⟩; rw [noObjectiveGround] at ho; cases ho
+</code></pre>
+<p>Der Lehrsatz <code>glauben_not_wissen</code> sagt: was Glauben ist, ist nicht Wissen, weil ihm der objective Grund fehlt. Der praktische Glaube — „Es kann aber überall bloß in praktischer Beziehung das theoretisch unzureichende Fürwahrhalten Glauben genannt werden.“ (AA III 533:31–32, L18052–18053) — wird dadurch nicht zum Wissen, daß er subjectiv fest ist. Nur ein hinzukommender objectiver Grund könnte ihn zum Wissen machen, und dieser Grund wird durch den praktischen Gebrauch nicht geliefert. So bleibt die Grenze stehen: „Ich mußte also das Wissen aufheben, um zum Glauben Platz zu bekommen“ (AA III 019:05–06, L455–456). Der Platz für den Glauben ist kein Wissen, und die moralischen Postulate werden nicht zu speculativen Beweisen (N1/Hu2).</p>
+<pre><code class="language-lean">def oddCase : HoldingForTrue := ⟨false, true⟩
+
+theorem odd_case_unclassified : ¬ Meinen oddCase ∧ ¬ Glauben oddCase ∧ ¬ Wissen oddCase := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ⟨_, h⟩; cases h
+  · intro ⟨h, _⟩; cases h
+  · intro ⟨h, _⟩; cases h
+</code></pre>
+<p>Ein Grenzfall ist offen zu nennen: subjectiv unzureichend und doch objectiv zureichend. Die Eintheilung der Kritik nennt ihn nicht; das Modell zeigt, daß die zwei Angaben vier Verbindungen zulassen, von denen die Eintheilung drei benennt. Das ist eine Grenze der Darstellung, keine Widerlegung.</p>
+<p>Für die künstliche Intelligenz folgt: die Zuversicht, mit der ein System eine Antwort ausgiebt, ist, wenn überhaupt etwas, eine subjective Zureichendheit, und oft nicht einmal das, sondern eine berechnete Wahrscheinlichkeit. Objective Zureichendheit verlangt einen Grund, der für jedermann gilt. Keine Steigerung der Zuversicht ersetzt ihn.</p>
 <hr>
 <h1 id="doctrine-of-method">Doctrine of Method<a class="anchor" href="#doctrine-of-method" aria-hidden="true">¶</a></h1>
 <h2 id="p1-2">§ 1. The Discipline of Pure Reason<a class="anchor" href="#p1-2" aria-hidden="true">¶</a></h2>
@@ -71,6 +114,49 @@
 <p>The freedom of public use demands that assertions can be tested, contested, and corrected. A system whose outputs appear as authority, without one being permitted to ask for their ground, works against enlightenment, even when it gives correct answers. And the obedience clause reminds us that the freedom of arguing is not the freedom to withdraw from the duties of the entrusted office.</p>
 <h2 id="p6-2">§ 6. Conclusion of the critique of artificial reason<a class="anchor" href="#p6-2" aria-hidden="true">¶</a></h2>
 <p>The four main divisions have placed artificial reason before the same tribunal before which human reason placed itself. The Aesthetic asked whether something is given to a system; the Analytic, under which conditions what is given is thought and cognized as an object; the Dialectic, into what illusion reason falls when it goes beyond experience; the Doctrine of Method, by what discipline this illusion is limited. None of these questions is decided by the performance of machines. They remain open, and they are so framed that they can fail on findings. In this consists the strength of critique: to hold the boundary by moving with the attack it answers.</p>
+<h2 id="p7-2">§ 7. The Canon in Lean 4<a class="anchor" href="#p7-2" aria-hidden="true">¶</a></h2>
+<p>The file <a href="https://github.com/drewarrowood/kant-critique-of-pure-reason-ai/blob/main/lean/README.md"><code>lean/Methodenlehre.lean</code></a> formulates the three degrees of holding-for-true from the Canon; it is checked like the others (Lean 4.37.1, no errors, no <code>sorry</code>, no <code>axiom</code>).</p>
+<pre><code class="language-lean">structure HoldingForTrue where
+  subjectivelySufficient : Bool
+  objectivelySufficient : Bool
+  deriving DecidableEq, Repr
+
+def Meinen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = false ∧ h.objectivelySufficient = false
+
+def Glauben (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = false
+
+def Wissen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = true
+</code></pre>
+<p>Holding-for-true is determined by two items: whether it is subjectively sufficient (conviction for myself) and whether it is objectively sufficient (certainty for everyone). From these follow the three degrees: "three following degrees: opinion, belief, and knowledge. Opinion is a consciously insufficient judgement, subjectively as well as objectively. Belief is subjectively sufficient, but is recognized as being objectively insufficient. Knowledge is both subjectively and objectively sufficient." (Meiklejohn, <code>en-krv-meiklejohn-pg4280.txt</code>, L20048–20051; German AA III 533:01–05, L18022–18026).</p>
+<pre><code class="language-lean">theorem glauben_not_wissen (h : HoldingForTrue) : Glauben h → ¬ Wissen h := by
+  intro ⟨_, ho⟩ ⟨_, ho'⟩
+  rw [ho] at ho'; cases ho'
+
+theorem practical_belief_not_speculative_knowledge (b : PracticalBelief) : ¬ Wissen b.holding :=
+  glauben_not_wissen b.holding b.isGlauben
+
+theorem objective_ground_needed (h : HoldingForTrue) (hg : Glauben h) :
+    Wissen (addObjectiveGround h) ∧ h.objectivelySufficient = false :=
+  ⟨⟨hg.1, rfl⟩, hg.2⟩
+
+theorem room_for_belief_is_not_knowledge (h : HoldingForTrue)
+    (noObjectiveGround : h.objectivelySufficient = false) : ¬ Wissen h := by
+  intro ⟨_, ho⟩; rw [noObjectiveGround] at ho; cases ho
+</code></pre>
+<p>The theorem <code>glauben_not_wissen</code> says: what is belief is not knowledge, because it lacks the objective ground. Practical belief — "But it is only from the practical point of view that a theoretically insufficient judgement can be termed belief." (Meiklejohn, L20081–20082; German AA III 533:31–32, L18052–18053) — does not become knowledge by being subjectively firm. Only an added objective ground could make it knowledge, and the practical use does not supply that ground. Thus the boundary stands: "I must, therefore, abolish knowledge, to make room for belief." (Meiklejohn, L1094; AA III 019:05–06, L455–456). The room for belief is not knowledge, and the moral postulates do not become speculative proofs (N1/Hu2).</p>
+<pre><code class="language-lean">def oddCase : HoldingForTrue := ⟨false, true⟩
+
+theorem odd_case_unclassified : ¬ Meinen oddCase ∧ ¬ Glauben oddCase ∧ ¬ Wissen oddCase := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ⟨_, h⟩; cases h
+  · intro ⟨h, _⟩; cases h
+  · intro ⟨h, _⟩; cases h
+</code></pre>
+<p>A boundary case must be named openly: subjectively insufficient and yet objectively sufficient. The Critique's division does not name it; the model shows that the two items permit four combinations, of which the division names three. This is a limit of the representation, not a refutation.</p>
+<p>For artificial intelligence it follows: the confidence with which a system issues an answer is, if anything, a subjective sufficiency, and often not even that, but a computed probability. Objective sufficiency requires a ground valid for everyone. No increase of confidence replaces it.</p>
 <hr>
 <h2 id="hinweis-zu-den-anfuehrungen-note-on-citations">Hinweis zu den Anführungen / Note on citations<a class="anchor" href="#hinweis-zu-den-anfuehrungen-note-on-citations" aria-hidden="true">¶</a></h2>
 <p>Alle deutschen Anführungen in diesem Theil wurden am 20. December 2026 wortgetreu an den Dateien unter <code>/workspace/kant-seed/sources/</code> geprüft. Keine A/B-Randpaginierung wird als geprüft ausgegeben (Regel Hg2). Englische Anführungen stammen entweder wortgetreu aus J. M. D. Meiklejohn (<code>en-krv-meiklejohn-pg4280.txt</code>, mit Zeilenangabe) oder sind als eigene Übersetzung (<em>own translation</em>) gekennzeichnet. Für die <em>Metaphysik der Sitten</em> und den Aufsatz über das Lügen liegt keine gemeinfreie englische Übersetzung auf der Arbeitsplatte vor; die Wiedergabe ist eigene Übersetzung. Quellen zur künstlichen Intelligenz sind NOT YET FETCHED.</p>

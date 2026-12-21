@@ -72,6 +72,13 @@ Damit diese Vorrede selbst kein bloßes Vorwort aus großen Worten sei, stellen 
 
 Bis dahin bleibt der Gerichtshof geöffnet.
 
+## § 7. Formalisirung in Lean 4 und neuere Begriffe von Raum und Zeit
+
+Auf die Weisung Drew Arrowoods vom 20. December 2026 („Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well.“) sind den vier Haupttheilen Abschnitte beigefügt, welche die Argumente in Lean 4 (Fassung 4.37.1, nur der Kern) formuliren und zweisprachig erläutern: Ästhetik § 9, Analytik § 10, Dialektik § 7, Methodenlehre § 7. Die Dateien liegen unter [`lean/`](../lean/README.md) und werden dort mit `sh check.sh` oder einzeln mit `lean` geprüft. Jede transscendentale Brücke ist dabei als Voraussetzung oder eigener Satz geführt, damit sie scheitern kann (R5); kein `axiom` und kein `sorry` wird gebraucht.
+
+Die Ästhetik enthält ferner eine Anmerkung über neuere Begriffe von Raum und Zeit (§ 10): nichteuklidische und Riemannsche Geometrie, besondere und allgemeine Relativität, den thermodynamischen Zeitpfeil, die Quantenmechanik und die Ordnungen der Maschinen. Die Analytik (§ 10.4) und die Dialektik (§ 7.3) nehmen darauf Bezug.
+
+
 ---
 
 # Preface
@@ -140,6 +147,13 @@ So that this Preface may not itself be mere prefatory rhetoric, we state its cor
 - **Condition of failure:** This thesis fails if it can be shown that every defensible notion of objective validity and necessity — including mathematical proof, lawlike causality, and reliable error-correction outside the training distribution — reduces without remainder to frequency distributions over empirical data; or if a purely statistical engine without any external or internal criterion of *quid juris* reliably separates valid necessity from contingent correlation across arbitrary shifts of distribution.
 
 Until then, the tribunal stands open.
+
+## § 7. Formalization in Lean 4 and modern notions of space and time
+
+On Drew Arrowood's instruction of 20 December 2026 ("Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well."), sections have been added to the four main divisions that formulate the arguments in Lean 4 (version 4.37.1, core only) and explain them in both languages: Aesthetic § 9, Analytic § 10, Dialectic § 7, Doctrine of Method § 7. The files are under [`lean/`](../lean/README.md) and are checked there with `sh check.sh` or individually with `lean`. Every transcendental bridge is carried as a hypothesis or separate proposition so that it can fail (R5); no `axiom` and no `sorry` is used.
+
+The Aesthetic further contains a remark on modern notions of space and time (§ 10): non-Euclidean and Riemannian geometry, special and general relativity, the thermodynamic arrow of time, quantum mechanics, and the orderings of machines. The Analytic (§ 10.4) and the Dialectic (§ 7.3) refer to it.
+
 
 ---
 

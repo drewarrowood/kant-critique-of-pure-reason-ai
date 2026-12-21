@@ -14,6 +14,8 @@ Dieses Repositorium bereitet eine Prüfung der künstlichen Vernunft nach dem Pl
 
 Das Repositorium umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), die bindenden Regeln ([RULES.md](RULES.md)) und das Quellenverzeichniß ([SOURCES.md](SOURCES.md)). Auf die Weisung Drew Arrowoods vom 20. December 2026 („Write it all.“) sind nun alle Haupttheile vollständig zweisprachig ausgeführt und an den Quellen geprüft: die [Vorrede](00-vorrede/vorrede.md), die [Transscendentale Ästhetik](01-aesthetik/aesthetik.md), die [Transscendentale Analytik](02-analytik/analytik.md), die [Transscendentale Dialektik](03-dialektik/dialektik.md) und die [Transscendentale Methodenlehre](04-methodenlehre/methodenlehre.md).
 
+Auf die weitere Weisung Drew Arrowoods vom 20. December 2026 („Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well.“) sind den vier Haupttheilen zweisprachige Abschnitte mit Formalisirungen in Lean 4 beigefügt ([`lean/`](lean/README.md), geprüft mit Lean 4.37.1, ohne `sorry` und ohne `axiom`), und die Ästhetik enthält eine [Anmerkung über neuere Begriffe von Raum und Zeit](01-aesthetik/aesthetik.md). Siehe auch Vorrede § 7.
+
 ---
 
 ## 1. Purpose
@@ -21,6 +23,8 @@ Das Repositorium umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)
 This repository prepares an examination of artificial reason on the plan of the *Critique of Pure Reason* (second edition, 1787). It asks not what machines achieve, but by what right they put anything forward as knowledge: "Jurists, when they speak of rights and claims, distinguish in a cause the question of right (*quid juris*) from the question of fact (*quid facti*)" (own translation; the German is at *de-krv-1787-B-aa03.txt*, AA III 099:15–17, L3017–3019). The fact that a system answers fluently is not yet a title to what it asserts.
 
 The repository comprises the architectonic ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), the binding rules ([RULES.md](RULES.md)), and the source ledger ([SOURCES.md](SOURCES.md)). On Drew Arrowood's instruction of 20 December 2026 ("Write it all."), all main divisions are now written in full in both languages and verified against the sources: the [Preface](00-vorrede/vorrede.md), the [Transcendental Aesthetic](01-aesthetik/aesthetik.md), the [Transcendental Analytic](02-analytik/analytik.md), the [Transcendental Dialectic](03-dialektik/dialektik.md), and the [Transcendental Doctrine of Method](04-methodenlehre/methodenlehre.md).
+
+On Drew Arrowood's further instruction of 20 December 2026 ("Now go back and add formulations and explanations of the arguments in lean ... and remark upon modern notions of space and time as well."), bilingual sections with formalizations in Lean 4 have been added to the four main divisions ([`lean/`](lean/README.md), checked with Lean 4.37.1, without `sorry` and without `axiom`), and the Aesthetic contains a [Remark on Modern Notions of Space and Time](01-aesthetik/aesthetik.md). See also Preface § 7.
 
 ## 2. Kritisches Verfahren: 9 der Stäbe · Stärke
 
@@ -78,6 +82,7 @@ Every quotation names the work, Akademie volume, page and line, and the file lin
 | `03-dialektik/dialektik.md` | **Transscendentale Dialektik / Dialectic** (ausgeführt, zweisprachig, geprüft) |
 | `04-methodenlehre/README.md` | Transscendentale Methodenlehre (Übersicht) |
 | `04-methodenlehre/methodenlehre.md` | **Transscendentale Methodenlehre / Doctrine of Method** (ausgeführt, zweisprachig, geprüft) |
+| `lean/` | Formalisirungen in Lean 4: `Aesthetik.lean`, `Analytik.lean`, `Dialektik.lean`, `Methodenlehre.lean`, `KrV.lean`, `check.sh`, [lean/README.md](lean/README.md) |
 
 Die Quelldateien selbst werden nicht in dieses Repositorium kopiert; sie liegen auf der Arbeitsplatte unter `/workspace/kant-seed/sources/`.
 
@@ -101,5 +106,6 @@ Die Quelldateien selbst werden nicht in dieses Repositorium kopiert; sie liegen 
 | `03-dialektik/dialektik.md` | **Transcendental Dialectic** (written, bilingual, verified) |
 | `04-methodenlehre/README.md` | Transcendental Doctrine of Method (overview) |
 | `04-methodenlehre/methodenlehre.md` | **Transcendental Doctrine of Method** (written, bilingual, verified) |
+| `lean/` | Formalizations in Lean 4: `Aesthetik.lean`, `Analytik.lean`, `Dialektik.lean`, `Methodenlehre.lean`, `KrV.lean`, `check.sh`, [lean/README.md](lean/README.md) |
 
 The source files themselves are not copied into this repository; they are on the work disk under `/workspace/kant-seed/sources/`.

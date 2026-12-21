@@ -57,6 +57,62 @@ Die Freiheit des öffentlichen Gebrauchs verlangt, daß Behauptungen geprüft, b
 
 Die vier Haupttheile haben die künstliche Vernunft vor denselben Gerichtshof gestellt, vor den die menschliche Vernunft sich gestellt hat. Die Ästhetik fragte, ob einem System etwas gegeben wird; die Analytik, unter welchen Bedingungen das Gegebene gedacht und als Gegenstand erkannt wird; die Dialektik, welchem Schein die Vernunft verfällt, wenn sie über die Erfahrung hinausgeht; die Methodenlehre, durch welche Disciplin dieser Schein eingeschränkt wird. Keine dieser Fragen ist durch die Leistung der Maschinen entschieden. Sie bleiben offen, und sie sind so gestellt, daß sie an Befunden scheitern können. Darin besteht die Stärke der Kritik: die Grenze zu halten, indem sie sich mit dem Angriff bewegt, dem sie antwortet.
 
+## § 7. Der Kanon in Lean 4
+
+Die Datei [`lean/Methodenlehre.lean`](../lean/README.md) formulirt die drei Stufen des Fürwahrhaltens aus dem Kanon; sie ist geprüft wie die übrigen (Lean 4.37.1, ohne Fehler, ohne `sorry`, ohne `axiom`).
+
+```lean
+structure HoldingForTrue where
+  subjectivelySufficient : Bool
+  objectivelySufficient : Bool
+  deriving DecidableEq, Repr
+
+def Meinen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = false ∧ h.objectivelySufficient = false
+
+def Glauben (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = false
+
+def Wissen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = true
+```
+
+Das Fürwahrhalten wird durch zwei Angaben bestimmt: ob es subjectiv zureichend ist (Überzeugung für mich selbst) und ob es objectiv zureichend ist (Gewißheit für jedermann). Daraus ergeben sich die drei Stufen: „drei Stufen: Meinen, Glauben und Wissen. Meinen ist ein mit Bewußtsein sowohl subjectiv, als objectiv unzureichendes Fürwahrhalten. Ist das letztere nur subjectiv zureichend und wird zugleich für objectiv unzureichend gehalten, so heißt es Glauben. Endlich heißt das sowohl subjectiv als objectiv zureichende Fürwahrhalten das Wissen.“ (AA III 533:01–05, L18022–18026).
+
+```lean
+theorem glauben_not_wissen (h : HoldingForTrue) : Glauben h → ¬ Wissen h := by
+  intro ⟨_, ho⟩ ⟨_, ho'⟩
+  rw [ho] at ho'; cases ho'
+
+theorem practical_belief_not_speculative_knowledge (b : PracticalBelief) : ¬ Wissen b.holding :=
+  glauben_not_wissen b.holding b.isGlauben
+
+theorem objective_ground_needed (h : HoldingForTrue) (hg : Glauben h) :
+    Wissen (addObjectiveGround h) ∧ h.objectivelySufficient = false :=
+  ⟨⟨hg.1, rfl⟩, hg.2⟩
+
+theorem room_for_belief_is_not_knowledge (h : HoldingForTrue)
+    (noObjectiveGround : h.objectivelySufficient = false) : ¬ Wissen h := by
+  intro ⟨_, ho⟩; rw [noObjectiveGround] at ho; cases ho
+```
+
+Der Lehrsatz `glauben_not_wissen` sagt: was Glauben ist, ist nicht Wissen, weil ihm der objective Grund fehlt. Der praktische Glaube — „Es kann aber überall bloß in praktischer Beziehung das theoretisch unzureichende Fürwahrhalten Glauben genannt werden.“ (AA III 533:31–32, L18052–18053) — wird dadurch nicht zum Wissen, daß er subjectiv fest ist. Nur ein hinzukommender objectiver Grund könnte ihn zum Wissen machen, und dieser Grund wird durch den praktischen Gebrauch nicht geliefert. So bleibt die Grenze stehen: „Ich mußte also das Wissen aufheben, um zum Glauben Platz zu bekommen“ (AA III 019:05–06, L455–456). Der Platz für den Glauben ist kein Wissen, und die moralischen Postulate werden nicht zu speculativen Beweisen (N1/Hu2).
+
+```lean
+def oddCase : HoldingForTrue := ⟨false, true⟩
+
+theorem odd_case_unclassified : ¬ Meinen oddCase ∧ ¬ Glauben oddCase ∧ ¬ Wissen oddCase := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ⟨_, h⟩; cases h
+  · intro ⟨h, _⟩; cases h
+  · intro ⟨h, _⟩; cases h
+```
+
+Ein Grenzfall ist offen zu nennen: subjectiv unzureichend und doch objectiv zureichend. Die Eintheilung der Kritik nennt ihn nicht; das Modell zeigt, daß die zwei Angaben vier Verbindungen zulassen, von denen die Eintheilung drei benennt. Das ist eine Grenze der Darstellung, keine Widerlegung.
+
+Für die künstliche Intelligenz folgt: die Zuversicht, mit der ein System eine Antwort ausgiebt, ist, wenn überhaupt etwas, eine subjective Zureichendheit, und oft nicht einmal das, sondern eine berechnete Wahrscheinlichkeit. Objective Zureichendheit verlangt einen Grund, der für jedermann gilt. Keine Steigerung der Zuversicht ersetzt ihn.
+
+
 ---
 
 # Doctrine of Method
@@ -110,6 +166,62 @@ The freedom of public use demands that assertions can be tested, contested, and 
 ## § 6. Conclusion of the critique of artificial reason
 
 The four main divisions have placed artificial reason before the same tribunal before which human reason placed itself. The Aesthetic asked whether something is given to a system; the Analytic, under which conditions what is given is thought and cognized as an object; the Dialectic, into what illusion reason falls when it goes beyond experience; the Doctrine of Method, by what discipline this illusion is limited. None of these questions is decided by the performance of machines. They remain open, and they are so framed that they can fail on findings. In this consists the strength of critique: to hold the boundary by moving with the attack it answers.
+
+## § 7. The Canon in Lean 4
+
+The file [`lean/Methodenlehre.lean`](../lean/README.md) formulates the three degrees of holding-for-true from the Canon; it is checked like the others (Lean 4.37.1, no errors, no `sorry`, no `axiom`).
+
+```lean
+structure HoldingForTrue where
+  subjectivelySufficient : Bool
+  objectivelySufficient : Bool
+  deriving DecidableEq, Repr
+
+def Meinen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = false ∧ h.objectivelySufficient = false
+
+def Glauben (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = false
+
+def Wissen (h : HoldingForTrue) : Prop :=
+  h.subjectivelySufficient = true ∧ h.objectivelySufficient = true
+```
+
+Holding-for-true is determined by two items: whether it is subjectively sufficient (conviction for myself) and whether it is objectively sufficient (certainty for everyone). From these follow the three degrees: "three following degrees: opinion, belief, and knowledge. Opinion is a consciously insufficient judgement, subjectively as well as objectively. Belief is subjectively sufficient, but is recognized as being objectively insufficient. Knowledge is both subjectively and objectively sufficient." (Meiklejohn, `en-krv-meiklejohn-pg4280.txt`, L20048–20051; German AA III 533:01–05, L18022–18026).
+
+```lean
+theorem glauben_not_wissen (h : HoldingForTrue) : Glauben h → ¬ Wissen h := by
+  intro ⟨_, ho⟩ ⟨_, ho'⟩
+  rw [ho] at ho'; cases ho'
+
+theorem practical_belief_not_speculative_knowledge (b : PracticalBelief) : ¬ Wissen b.holding :=
+  glauben_not_wissen b.holding b.isGlauben
+
+theorem objective_ground_needed (h : HoldingForTrue) (hg : Glauben h) :
+    Wissen (addObjectiveGround h) ∧ h.objectivelySufficient = false :=
+  ⟨⟨hg.1, rfl⟩, hg.2⟩
+
+theorem room_for_belief_is_not_knowledge (h : HoldingForTrue)
+    (noObjectiveGround : h.objectivelySufficient = false) : ¬ Wissen h := by
+  intro ⟨_, ho⟩; rw [noObjectiveGround] at ho; cases ho
+```
+
+The theorem `glauben_not_wissen` says: what is belief is not knowledge, because it lacks the objective ground. Practical belief — "But it is only from the practical point of view that a theoretically insufficient judgement can be termed belief." (Meiklejohn, L20081–20082; German AA III 533:31–32, L18052–18053) — does not become knowledge by being subjectively firm. Only an added objective ground could make it knowledge, and the practical use does not supply that ground. Thus the boundary stands: "I must, therefore, abolish knowledge, to make room for belief." (Meiklejohn, L1094; AA III 019:05–06, L455–456). The room for belief is not knowledge, and the moral postulates do not become speculative proofs (N1/Hu2).
+
+```lean
+def oddCase : HoldingForTrue := ⟨false, true⟩
+
+theorem odd_case_unclassified : ¬ Meinen oddCase ∧ ¬ Glauben oddCase ∧ ¬ Wissen oddCase := by
+  refine ⟨?_, ?_, ?_⟩
+  · intro ⟨_, h⟩; cases h
+  · intro ⟨h, _⟩; cases h
+  · intro ⟨h, _⟩; cases h
+```
+
+A boundary case must be named openly: subjectively insufficient and yet objectively sufficient. The Critique's division does not name it; the model shows that the two items permit four combinations, of which the division names three. This is a limit of the representation, not a refutation.
+
+For artificial intelligence it follows: the confidence with which a system issues an answer is, if anything, a subjective sufficiency, and often not even that, but a computed probability. Objective sufficiency requires a ground valid for everyone. No increase of confidence replaces it.
+
 
 ---
 

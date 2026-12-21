@@ -188,6 +188,16 @@ Across the whole repository: 252 German quotations and 117 English quotations fr
 
 Passages newly drawn on beyond § 3: Aesthetic AA III 049–073, AA II 377–378; Analytic AA III 074–076, 093, 108, 133–136, 166–168, 190–192, AA IV 068–078, AA IV 260; Dialectic AA III 234–235, 262–263, 281, 308–309, 401, 406–407; Doctrine of Method AA III 466–467, 517, 538, AA VIII 037, 426, AA VI 331.
 
+## 3b. Prüfung der Lean-Abschnitte und der Anmerkung über Raum und Zeit (20. December 2026)
+
+Am 20. December 2026 wurden die Lean-4-Abschnitte (Ästhetik § 9, Analytik § 10, Dialektik § 7, Methodenlehre § 7, Vorrede § 7) und die Anmerkung über neuere Begriffe von Raum und Zeit (Ästhetik § 10, Analytik § 10.4, Dialektik § 7.3) hinzugefügt. Im ganzen Repositorium: 268 deutsche Anführungen und 129 englische Anführungen aus Übersetzungen auf der Platte wortgetreu gefunden; 91 als eigene Übersetzung gekennzeichnet; 0 ungeklärte Abweichungen (die Weisung Drew Arrowoods ist keine Anführung); 0 A/B-Seitenzahlen (Hg2). Die Anführungen in den Commentaren der Lean-Dateien wurden ebenfalls wortgetreu geprüft. Der bis dahin nicht gekennzeichnete eigene englische Wortlaut in `01-aesthetik/README.md` ist nun als *own translation* bezeichnet.
+
+---
+
+## 3b. Verification of the Lean sections and the remark on space and time (20 December 2026)
+
+On 20 December 2026 the Lean 4 sections (Aesthetic § 9, Analytic § 10, Dialectic § 7, Doctrine of Method § 7, Preface § 7) and the remark on modern notions of space and time (Aesthetic § 10, Analytic § 10.4, Dialectic § 7.3) were added. Across the whole repository: 268 German quotations and 129 English quotations from translations on disk found verbatim; 91 marked as own translation; 0 unresolved mismatches (Drew Arrowood's instruction is not a quotation); 0 A/B page numbers (Hg2). The quotations in the comments of the Lean files were also checked verbatim. The previously unmarked own English wording in `01-aesthetik/README.md` is now marked *own translation*.
+
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
 1. **A/B-Randpaginierung** der *Kritik der reinen Vernunft* — keine beschaffte Datei druckt A/B-Seitenzahlen (Hg2).
@@ -195,6 +205,7 @@ Passages newly drawn on beyond § 3: Aesthetic AA III 049–073, AA II 377–378
 3. **Georg Forsters und J. G. Herders Entgegnungen zur Rassenfrage** (N3).
 4. Englisch für: *Der Streit der Fakultäten*; *Racen* (1775); *teleologische Principien* (1788); *Gegenden im Raume* (1768); *Die Metaphysik der Sitten* (AA VI). Bis dahin eigene Übersetzung, gekennzeichnet.
 5. **Quellen zur künstlichen Intelligenz** (Aufsätze zu Sprachmodellen, Tokenisierung, Aufmerksamkeit, Hallucination) — für dieses Repositorium noch nicht beschafft und geprüft; Aussagen über KI-Verfahren sind hier allgemeine Beschreibungen und keine Anführungen.
+6. **Quellen der neueren Mathematik und Physik** (nichteuklidische Geometrie, Relativitätstheorie, Thermodynamik, Quantenmechanik, Kosmologie) — für dieses Repositorium nicht beschafft; die Anmerkungen über neuere Begriffe von Raum und Zeit (Ästhetik § 10, Analytik § 10.4, Dialektik § 7.3) sind allgemeine Beschreibungen und enthalten keine Anführungen daraus.
 
 ---
 
@@ -205,3 +216,4 @@ Passages newly drawn on beyond § 3: Aesthetic AA III 049–073, AA II 377–378
 3. **Georg Forster's and J. G. Herder's replies on race** (N3).
 4. English for: *The Conflict of the Faculties*; *Races* (1775); *Teleological Principles* (1788); *Directions in Space* (1768); *The Metaphysics of Morals* (AA VI). Until then, own translation, marked.
 5. **Sources on artificial intelligence** (papers on language models, tokenization, attention, hallucination) — not yet fetched and verified for this repository; statements about AI procedures here are general descriptions, not quotations.
+6. **Sources of modern mathematics and physics** (non-Euclidean geometry, relativity, thermodynamics, quantum mechanics, cosmology) — not fetched for this repository; the remarks on modern notions of space and time (Aesthetic § 10, Analytic § 10.4, Dialectic § 7.3) are general descriptions and contain no quotations from them.

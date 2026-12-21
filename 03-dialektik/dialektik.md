@@ -61,6 +61,91 @@ Ebenso ist die *Kritik* gegen ihre Aufhebung in eine spätere Dialektik zu verth
 
 Die Dialektik zeigt, daß die Vernunft unvermeidlich über die Erfahrung hinausgeht und dabei in Schein geräth, und sie zeigt zugleich, wie dieser Schein aufzulösen ist, ohne daß das Bestreben der Vernunft selbst verworfen würde. Für die künstliche Intelligenz heißt dies: die Ich-Rede beweist kein Subject, die Steigerung vollendet kein Ganzes, und die Beschreibung eines allwissenden Systems setzt keinen Gegenstand. Was bleibt, ist die Frage, wie die Vernunft mit ihren eigenen Ansprüchen umzugehen hat; diese Frage nimmt die Methodenlehre auf.
 
+## § 7. Die Dialektik in Lean 4
+
+Die Datei [`lean/Dialektik.lean`](../lean/README.md) formulirt den Satz, daß das Sein kein reales Prädicat ist, und das Schema der Antinomie; sie ist geprüft wie die übrigen (Lean 4.37.1, ohne Fehler, ohne `sorry`, ohne `axiom`).
+
+### 7.1 Sein ist kein reales Prädicat
+
+```lean
+structure Concept where
+  marks : List String
+  deriving DecidableEq, Repr
+
+def hundredThalers : Concept := ⟨["Thaler", "hundert"]⟩
+
+structure Posited where
+  concept : Concept
+  posited : Bool
+
+theorem position_adds_no_mark (c : Concept) (b : Bool) :
+    (Posited.mk c b).concept.marks = c.marks := rfl
+
+theorem possible_and_actual_same_content : merelyPossible.concept = actual.concept := rfl
+```
+
+Ein Begriff ist hier als Liste seiner Merkmale dargestellt, d. i. seiner *realen*, sachhaltigen Prädicate. Die Position (Setzung) ist daneben als eigene Angabe geführt, nicht als Merkmal in der Liste. Der Lehrsatz `position_adds_no_mark` sagt: ob der Begriff als gesetzt oder nicht gesetzt geführt wird, seine Merkmale bleiben dieselben. Der Begriff von hundert Thalern, bloß möglich gedacht, und derselbe Begriff, als wirklich gesetzt, haben denselben Inhalt. Das ist die logische Form des Satzes: „Sein ist offenbar kein reales Prädicat, d. i. ein Begriff von irgend etwas, was zu dem Begriffe eines Dinges hinzukommen könne. Es ist bloß die Position eines Dinges oder gewisser Bestimmungen an sich selbst.“ (AA III 401:07–09, L13328–13330).
+
+```lean
+structure Witnessed (Domain : Type) (falls : Domain → Concept → Prop) where
+  concept : Concept
+  witness : Domain
+  fallsUnder : falls witness concept
+
+theorem tag_without_witness_gives_nothing {D : Type} (falls : D → Concept → Prop)
+    (c : Concept) (none : ∀ d, ¬ falls d c) : ¬ Nonempty (Witnessed D falls) ∨
+    ∀ w : Witnessed D falls, w.concept ≠ c := by
+  right
+  intro w hw
+  exact none w.witness (hw ▸ w.fallsUnder)
+
+theorem exists_is_witnessed {D : Type} (P : D → Prop) : (∃ x, P x) ↔ Nonempty { x // P x } :=
+  ⟨fun ⟨x, hx⟩ => ⟨⟨x, hx⟩⟩, fun ⟨⟨x, hx⟩⟩ => ⟨x, hx⟩⟩
+```
+
+Die Setzung liefert für sich keinen Gegenstand. Das Modell unterscheidet darum den *Zeugen*: ein Gegenstand, der unter den Begriff fällt, muß von außen gegeben werden. Giebt es keinen solchen Gegenstand, so hilft die Marke „gesetzt“ nichts. Hier ist die Grenze der Übersetzung offen zu nennen (R2). In Lean ist `∃ x, P x` ein Quantor über einen Bereich, und ein Beweis davon ist ein Zeuge; ebenso `Nonempty`. Das ist ein Mittel der Logik nach Frege und Russell. Die *Position* von 1781 ist nicht dieser Quantor; sie ist die Setzung eines Dinges an sich selbst im Verhältniß zum Erkenntnißvermögen. Das Modell hält daher Inhalt, Setzung und Zeugen getrennt und behauptet keine Gleichheit zwischen der Position und dem Existenzquantor.
+
+Auch ist *wirklich* nicht *real* (Hd1): „Aber in meinem Vermögenszustande ist mehr bei hundert wirklichen Thalern, als bei dem bloßen Begriffe derselben (d. i. ihrer Möglichkeit).“ (AA III 401:28–29, L13349–13350). Meiklejohns „A hundred real dollars contain no more than a hundred possible dollars.“ (L15151–15152) verwischt den Unterschied.
+
+### 7.2 Das Schema der Antinomie
+
+```lean
+def next (n : Nat) : Nat := n + 1
+
+theorem no_last_member : ¬ ∃ n : Nat, ∀ m : Nat, m ≤ n := by
+  intro ⟨n, h⟩
+  exact Nat.not_succ_le_self n (h (n + 1))
+
+structure CompletedWorldWhole where
+  givenAsThingInItself : Bool
+  hasFirstLimit : Bool
+
+theorem no_whole_both_limited_and_unlimited (w : CompletedWorldWhole) :
+    ¬ (w.hasFirstLimit = true ∧ w.hasFirstLimit = false) := by
+  intro ⟨h₁, h₂⟩; rw [h₁] at h₂; cases h₂
+
+def regressOfAppearances : WorldSeries := ⟨Status.appearance, false⟩
+
+theorem appearances_not_given_as_whole : regressOfAppearances.givenAsCompletedWhole = false := rfl
+```
+
+Die Reihe der Bedingungen hat kein letztes Glied: zu jedem angegebenen Glied giebt es ein weiteres. Wird die Welt als vollendetes Ganzes, als Ding an sich, angenommen, so muß sie eine erste Grenze haben oder nicht; beides zugleich kann sie nicht sein. Die Auflösung nimmt die Weltreihe als Erscheinung, die nie als vollendetes Ganzes gegeben, sondern nur im Rückgang aufgegeben ist. Das Modell zeigt nur diese Form: die Reihe der Erscheinungen ist als Rückgang bezeichnet, der nicht als Ganzes gegeben ist. Daß die Thesis und die Antithesis in der *Kritik* jede für sich bewiesen scheinen, ist damit nicht nachgebildet; die Beweise selbst sind nicht formalisirt.
+
+```lean
+def naturals : Nat → Prop := fun _ => True
+
+theorem completed_set_still_no_last_member : ¬ ∃ n : Nat, ∀ m : Nat, naturals m → m ≤ n := by
+  intro ⟨n, h⟩
+  exact Nat.not_succ_le_self n (h (n + 1) trivial)
+```
+
+Einzugestehen ist (R3): die Mathematik nach Cantor und Dedekind behandelt unendliche Mengen als vollendete Gegenstände. Die Menge aller natürlichen Zahlen kann als ein Ganzes gegeben werden, ohne daß sie Schritt für Schritt durchlaufen wird. Damit ist meine Behandlung unendlicher Reihen als nacheinander zu vollziehender Zusammenfassungen überholt. Doch auch eine als Menge gegebene Unendlichkeit hat kein letztes Glied, und sie ist nicht ein in der Anschauung gegebenes Weltganzes.
+
+### 7.3 Anmerkung: die neuere Kosmologie und die erste Antinomie
+
+Die neuere Kosmologie beschreibt ein sich ausdehnendes Weltall, dessen beobachtbare Geschichte eine endliche Dauer hat, und fragt, ob der Raum endlich oder unendlich ist. Diese Fragen werden durch Beobachtung und durch Modelle der allgemeinen Relativität entschieden oder offen gelassen; sie sind Fragen der empirischen Naturlehre. Die erste Antinomie betrifft etwas anderes: ob die Welt *als Ding an sich* einen Anfang in der Zeit und eine Grenze im Raum habe. Soweit die Kosmologie von der Welt als Gegenstand möglicher Erfahrung spricht, steht sie nicht unter dem Widerstreit der Antinomie; soweit sie ihre Modelle für Aussagen über das Weltganze an sich ausgiebt, fällt sie in ihn zurück. Was jenseits jeder möglichen Beobachtung liegt, bleibt ein regulativer Horizont, kein Gegenstand der Erkenntniß. Die Quellen der Kosmologie sind NOT YET FETCHED.
+
+
 ---
 
 # Dialectic
@@ -118,6 +203,91 @@ Likewise the *Critique* is to be defended against its absorption into a later di
 ## § 6. Conclusion
 
 The Dialectic shows that reason unavoidably goes beyond experience and thereby falls into illusion, and it shows at the same time how this illusion is to be resolved without the endeavour of reason itself being rejected. For artificial intelligence this means: first-person discourse proves no subject, scaling completes no whole, and the description of an omniscient system posits no object. What remains is the question how reason is to deal with its own claims; this question is taken up by the Doctrine of Method.
+
+## § 7. The Dialectic in Lean 4
+
+The file [`lean/Dialektik.lean`](../lean/README.md) formulates the proposition that being is not a real predicate, and the schema of the antinomy; it is checked like the others (Lean 4.37.1, no errors, no `sorry`, no `axiom`).
+
+### 7.1 Being is not a real predicate
+
+```lean
+structure Concept where
+  marks : List String
+  deriving DecidableEq, Repr
+
+def hundredThalers : Concept := ⟨["Thaler", "hundert"]⟩
+
+structure Posited where
+  concept : Concept
+  posited : Bool
+
+theorem position_adds_no_mark (c : Concept) (b : Bool) :
+    (Posited.mk c b).concept.marks = c.marks := rfl
+
+theorem possible_and_actual_same_content : merelyPossible.concept = actual.concept := rfl
+```
+
+A concept is represented here as a list of its marks, that is, of its *real*, content-bearing predicates. Position (positing) is carried beside it as a separate item, not as a mark in the list. The theorem `position_adds_no_mark` says: whether the concept is carried as posited or not posited, its marks remain the same. The concept of a hundred thalers, thought as merely possible, and the same concept, posited as actual, have the same content. This is the logical form of the proposition: "Being is evidently not a real predicate, that is, a conception of something which is added to the conception of some other thing." (Meiklejohn, L15137–15138; German AA III 401:07–09, L13328–13330).
+
+```lean
+structure Witnessed (Domain : Type) (falls : Domain → Concept → Prop) where
+  concept : Concept
+  witness : Domain
+  fallsUnder : falls witness concept
+
+theorem tag_without_witness_gives_nothing {D : Type} (falls : D → Concept → Prop)
+    (c : Concept) (none : ∀ d, ¬ falls d c) : ¬ Nonempty (Witnessed D falls) ∨
+    ∀ w : Witnessed D falls, w.concept ≠ c := by
+  right
+  intro w hw
+  exact none w.witness (hw ▸ w.fallsUnder)
+
+theorem exists_is_witnessed {D : Type} (P : D → Prop) : (∃ x, P x) ↔ Nonempty { x // P x } :=
+  ⟨fun ⟨x, hx⟩ => ⟨⟨x, hx⟩⟩, fun ⟨⟨x, hx⟩⟩ => ⟨x, hx⟩⟩
+```
+
+Positing by itself yields no object. The model therefore distinguishes the *witness*: an object falling under the concept must be given from outside. If there is no such object, the tag "posited" is of no help. Here the boundary of the translation must be named plainly (R2). In Lean `∃ x, P x` is a quantifier over a domain, and a proof of it is a witness; likewise `Nonempty`. This is a device of logic after Frege and Russell. The *Position* of 1781 is not this quantifier; it is the positing of a thing in itself in relation to the cognitive faculty. The model therefore keeps content, positing, and witness separate and asserts no identity between position and the existential quantifier.
+
+Further, *actual* (*wirklich*) is not *real* (Hd1): "But in my financial position there is more in a hundred actual thalers than in the mere concept of them (that is, of their possibility)." (own translation; AA III 401:28–29, L13349–13350). Meiklejohn's "A hundred real dollars contain no more than a hundred possible dollars." (L15151–15152) blurs the difference.
+
+### 7.2 The antinomy schema
+
+```lean
+def next (n : Nat) : Nat := n + 1
+
+theorem no_last_member : ¬ ∃ n : Nat, ∀ m : Nat, m ≤ n := by
+  intro ⟨n, h⟩
+  exact Nat.not_succ_le_self n (h (n + 1))
+
+structure CompletedWorldWhole where
+  givenAsThingInItself : Bool
+  hasFirstLimit : Bool
+
+theorem no_whole_both_limited_and_unlimited (w : CompletedWorldWhole) :
+    ¬ (w.hasFirstLimit = true ∧ w.hasFirstLimit = false) := by
+  intro ⟨h₁, h₂⟩; rw [h₁] at h₂; cases h₂
+
+def regressOfAppearances : WorldSeries := ⟨Status.appearance, false⟩
+
+theorem appearances_not_given_as_whole : regressOfAppearances.givenAsCompletedWhole = false := rfl
+```
+
+The series of conditions has no last member: for every given member there is a further one. If the world is assumed as a completed whole, as a thing in itself, it must either have a first limit or not; it cannot be both at once. The resolution takes the world-series as appearance, which is never given as a completed whole but only set as a task in the regress. The model shows only this form: the series of appearances is labelled a regress that is not given as a whole. That thesis and antithesis in the *Critique* each seem proved on their own is not reproduced thereby; the proofs themselves are not formalized.
+
+```lean
+def naturals : Nat → Prop := fun _ => True
+
+theorem completed_set_still_no_last_member : ¬ ∃ n : Nat, ∀ m : Nat, naturals m → m ≤ n := by
+  intro ⟨n, h⟩
+  exact Nat.not_succ_le_self n (h (n + 1) trivial)
+```
+
+It must be conceded (R3): mathematics after Cantor and Dedekind treats infinite sets as completed objects. The set of all natural numbers can be given as a whole without being traversed step by step. My treatment of infinite series as syntheses to be completed successively is thereby superseded. Yet even an infinity given as a set has no last member, and it is not a world-whole given in intuition.
+
+### 7.3 Remark: modern cosmology and the First Antinomy
+
+Modern cosmology describes an expanding universe whose observable history has a finite duration, and asks whether space is finite or infinite. These questions are decided, or left open, by observation and by models of general relativity; they are questions of empirical natural science. The First Antinomy concerns something else: whether the world *as a thing in itself* has a beginning in time and a boundary in space. So far as cosmology speaks of the world as an object of possible experience, it does not stand under the conflict of the antinomy; so far as it presents its models as statements about the world-whole in itself, it falls back into it. What lies beyond every possible observation remains a regulative horizon, not an object of knowledge. The sources of cosmology are NOT YET FETCHED.
+
 
 ---
 
