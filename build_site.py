@@ -165,7 +165,17 @@ def rewrite_links(body, src_rel):
 
 def page(title, body, current, extra_top=""):
     nav = []
-    for out, de, en in [(o, d, e) for _, o, d, e in PAGES]:
+    entries = [(o, d, e) for _, o, d, e in PAGES]
+    # written chapters (Ästhetik … Methodenlehre) follow the Vorrede in the navigation
+    extra_nav = []
+    for folder, name, de, en in CHAPTERS:
+        if folder == "00-vorrede":
+            continue
+        w = LINKMAP.get(folder + "/" + name + ".md")
+        if w:
+            extra_nav.append((w, de, en))
+    entries = entries[:2] + extra_nav + entries[2:]
+    for out, de, en in entries:
         cur = ' aria-current="page"' if out == current else ""
         nav.append(f'<a href="{out}"{cur}>{html.escape(de)} · {html.escape(en)}</a>')
     nav.append(f'<a href="{REPO_URL}">GitHub</a>')
@@ -232,9 +242,12 @@ def cards_html():
     lis = "".join(f'<li><a href="{h}"><span class="t">{html.escape(d)} · {html.escape(e)}</span><span class="d">{html.escape(desc)}</span></a></li>' for h, d, e, desc in items)
     ch = []
     for folder, name, de, en in CHAPTERS:
+        written_out = LINKMAP.get(folder + "/" + name + ".md")
         stub_out = LINKMAP.get(folder + "/README.md")
-        if stub_out:
-            ch.append(f'<li><a href="{stub_out}"><span class="t">{folder}</span><span class="d">{html.escape(de)} · {html.escape(en)}</span></a></li>')
+        target = written_out or stub_out
+        if target:
+            extra_link = (f' · <a href="{stub_out}">Übersicht · Overview</a>' if written_out and stub_out else '')
+            ch.append(f'<li><a href="{target}"><span class="t">{folder}</span><span class="d">{html.escape(de)} · {html.escape(en)}</span></a>{extra_link}</li>')
     return f'<ul class="cards">{lis}</ul>' + ('<ul class="cards">' + "".join(ch) + "</ul>" if ch else "")
 
 
@@ -246,7 +259,7 @@ def render(src_rel, out):
     top = ""
     if out == "index.html":
         top += cards_html()
-    if out == "vorrede.html":
+    if out in ("vorrede.html", "aesthetik.html", "analytik.html", "dialektik.html", "methodenlehre.html"):
         top += toc_html(heads)
     with open(os.path.join(OUT, out), "w", encoding="utf-8") as fh:
         fh.write(page(title_of(md_text, out), body, out, top))

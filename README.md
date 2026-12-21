@@ -12,7 +12,7 @@ Vorbereitet am 19. December 2026 (Eastern Time) von der Arbeitsebenbildlichkeit 
 
 Dieses Repositorium bereitet eine Prüfung der künstlichen Vernunft nach dem Plane der *Kritik der reinen Vernunft* (zweite Auflage 1787) vor. Es fragt nicht, was Maschinen leisten, sondern mit welchem Rechte sie etwas als Erkenntniß ausgeben: „Die Rechtslehrer, wenn sie von Befugnissen und Anmaßungen reden, unterscheiden in einem Rechtshandel die Frage über das, was Rechtens ist ( quid iuris ), von der, die die Thatsache angeht ( quid facti )“ (*de-krv-1787-B-aa03.txt*, AA III 099:15–17, L3017–3019). Die Thatsache, daß ein System fließend antwortet, ist noch kein Rechtsgrund für das, was es behauptet.
 
-Die Vorbereitung umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), die bindenden Regeln ([RULES.md](RULES.md)), das Quellenverzeichniß ([SOURCES.md](SOURCES.md)) und fünf Kapitelgerüste, in denen die Arbeit sogleich beginnen kann. Die [Vorrede](00-vorrede/vorrede.md) liegt bereits vollständig zweisprachig vor; die übrigen Haupttheile folgen.
+Das Repositorium umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), die bindenden Regeln ([RULES.md](RULES.md)) und das Quellenverzeichniß ([SOURCES.md](SOURCES.md)). Auf die Weisung Drew Arrowoods vom 20. December 2026 („Write it all.“) sind nun alle Haupttheile vollständig zweisprachig ausgeführt und an den Quellen geprüft: die [Vorrede](00-vorrede/vorrede.md), die [Transscendentale Ästhetik](01-aesthetik/aesthetik.md), die [Transscendentale Analytik](02-analytik/analytik.md), die [Transscendentale Dialektik](03-dialektik/dialektik.md) und die [Transscendentale Methodenlehre](04-methodenlehre/methodenlehre.md).
 
 ---
 
@@ -20,7 +20,7 @@ Die Vorbereitung umfaßt die Architektonik ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)
 
 This repository prepares an examination of artificial reason on the plan of the *Critique of Pure Reason* (second edition, 1787). It asks not what machines achieve, but by what right they put anything forward as knowledge: "Jurists, when they speak of rights and claims, distinguish in a cause the question of right (*quid juris*) from the question of fact (*quid facti*)" (own translation; the German is at *de-krv-1787-B-aa03.txt*, AA III 099:15–17, L3017–3019). The fact that a system answers fluently is not yet a title to what it asserts.
 
-The preparation comprises the architectonic ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), the binding rules ([RULES.md](RULES.md)), the source ledger ([SOURCES.md](SOURCES.md)), and five chapter stubs in which the writing can begin at once. The [Preface](00-vorrede/vorrede.md) is now complete in both languages; the remaining main divisions follow.
+The repository comprises the architectonic ([ARCHITEKTONIK.md](ARCHITEKTONIK.md)), the binding rules ([RULES.md](RULES.md)), and the source ledger ([SOURCES.md](SOURCES.md)). On Drew Arrowood's instruction of 20 December 2026 ("Write it all."), all main divisions are now written in full in both languages and verified against the sources: the [Preface](00-vorrede/vorrede.md), the [Transcendental Aesthetic](01-aesthetik/aesthetik.md), the [Transcendental Analytic](02-analytik/analytik.md), the [Transcendental Dialectic](03-dialektik/dialektik.md), and the [Transcendental Doctrine of Method](04-methodenlehre/methodenlehre.md).
 
 ## 2. Kritisches Verfahren: 9 der Stäbe · Stärke
 
@@ -70,10 +70,14 @@ Every quotation names the work, Akademie volume, page and line, and the file lin
 | `SOURCES.md` | Geprüftes Quellenverzeichniß, geprüfte Ankerstellen, NOT YET FETCHED |
 | `00-vorrede/README.md` | Vorrede und Einleitung (Übersicht) |
 | `00-vorrede/vorrede.md` | **Vorrede / Preface** (ausgeführt, zweisprachig, geprüft) |
-| `01-aesthetik/README.md` | Transscendentale Ästhetik |
-| `02-analytik/README.md` | Transscendentale Analytik |
-| `03-dialektik/README.md` | Transscendentale Dialektik |
-| `04-methodenlehre/README.md` | Transscendentale Methodenlehre |
+| `01-aesthetik/README.md` | Transscendentale Ästhetik (Übersicht) |
+| `01-aesthetik/aesthetik.md` | **Transscendentale Ästhetik / Aesthetic** (ausgeführt, zweisprachig, geprüft) |
+| `02-analytik/README.md` | Transscendentale Analytik (Übersicht) |
+| `02-analytik/analytik.md` | **Transscendentale Analytik / Analytic** (ausgeführt, zweisprachig, geprüft) |
+| `03-dialektik/README.md` | Transscendentale Dialektik (Übersicht) |
+| `03-dialektik/dialektik.md` | **Transscendentale Dialektik / Dialectic** (ausgeführt, zweisprachig, geprüft) |
+| `04-methodenlehre/README.md` | Transscendentale Methodenlehre (Übersicht) |
+| `04-methodenlehre/methodenlehre.md` | **Transscendentale Methodenlehre / Doctrine of Method** (ausgeführt, zweisprachig, geprüft) |
 
 Die Quelldateien selbst werden nicht in dieses Repositorium kopiert; sie liegen auf der Arbeitsplatte unter `/workspace/kant-seed/sources/`.
 
@@ -89,9 +93,13 @@ Die Quelldateien selbst werden nicht in dieses Repositorium kopiert; sie liegen 
 | `SOURCES.md` | Verified source ledger, verified anchor passages, NOT YET FETCHED |
 | `00-vorrede/README.md` | Preface and Introduction (overview) |
 | `00-vorrede/vorrede.md` | **Vorrede / Preface** (written, bilingual, verified) |
-| `01-aesthetik/README.md` | Transcendental Aesthetic |
-| `02-analytik/README.md` | Transcendental Analytic |
-| `03-dialektik/README.md` | Transcendental Dialectic |
-| `04-methodenlehre/README.md` | Transcendental Doctrine of Method |
+| `01-aesthetik/README.md` | Transcendental Aesthetic (overview) |
+| `01-aesthetik/aesthetik.md` | **Transcendental Aesthetic** (written, bilingual, verified) |
+| `02-analytik/README.md` | Transcendental Analytic (overview) |
+| `02-analytik/analytik.md` | **Transcendental Analytic** (written, bilingual, verified) |
+| `03-dialektik/README.md` | Transcendental Dialectic (overview) |
+| `03-dialektik/dialektik.md` | **Transcendental Dialectic** (written, bilingual, verified) |
+| `04-methodenlehre/README.md` | Transcendental Doctrine of Method (overview) |
+| `04-methodenlehre/methodenlehre.md` | **Transcendental Doctrine of Method** (written, bilingual, verified) |
 
 The source files themselves are not copied into this repository; they are on the work disk under `/workspace/kant-seed/sources/`.

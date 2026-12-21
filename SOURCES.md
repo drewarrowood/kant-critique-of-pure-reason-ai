@@ -156,6 +156,38 @@ Every passage was reread on 19 December 2026 in the file named. German from `de-
 | 26 | "daß wir nämlich von den Dingen nur das a priori / erkennen, was wir selbst in sie legen." | AA III 013:02–03 | L262–263 | Meiklejohn L846–847 |
 | 27 | "nicht der geschwätzigen Seichtigkeit unter dem angemaßten / Namen der Popularität, oder wohl gar dem Scepticism, der mit / der ganzen Metaphysik kurzen Proceß macht" | AA III 021:33–35 | L559–561 | Meiklejohn L1199–1202 |
 
+## 3a. Prüfung der vier ausgeführten Haupttheile (20. December 2026)
+
+Am 20. December 2026 wurden die vier Haupttheile `01-aesthetik/aesthetik.md`, `02-analytik/analytik.md`, `03-dialektik/dialektik.md` und `04-methodenlehre/methodenlehre.md` geschrieben. Jede Anführung wurde maschinell geprüft:
+
+| Theil | Deutsche Anführungen, wortgetreu auf der Platte | Englische Anführungen aus Meiklejohn/Carus, wortgetreu | Als eigene Übersetzung gekennzeichnet | Anführungen mit Zeilenangabe L, an Zeile und Akademie-Seite geprüft |
+|---|---|---|---|---|
+| Ästhetik | 29 | 13 | 22 | 25 ok, 0 zweifelhaft |
+| Analytik | 43 | 19 | 28 | 30 ok, 0 zweifelhaft |
+| Dialektik | 24 | 17 | 11 | 15 ok, 0 zweifelhaft |
+| Methodenlehre | 12 | 6 | 7 | 11 ok, 0 zweifelhaft |
+
+Im ganzen Repositorium: 252 deutsche Anführungen und 117 englische Anführungen aus Übersetzungen auf der Platte wortgetreu gefunden; 0 ungeklärte Abweichungen; 0 A/B-Seitenzahlen (Hg2). Zeichenketten in Anführungszeichen, die Begriffe, Werktitel, Weisungen oder moderne Wendungen sind (z. B. „Write it all.“), sind keine Zitate.
+
+Neu herangezogene Stellen gegenüber § 3: Ästhetik AA III 049–073, AA II 377–378; Analytik AA III 074–076, 093, 108, 133–136, 166–168, 190–192, AA IV 068–078, AA IV 260; Dialektik AA III 234–235, 262–263, 281, 308–309, 401, 406–407; Methodenlehre AA III 466–467, 517, 538, AA VIII 037, 426, AA VI 331.
+
+---
+
+## 3a. Verification of the four written main divisions (20 December 2026)
+
+On 20 December 2026 the four main divisions `01-aesthetik/aesthetik.md`, `02-analytik/analytik.md`, `03-dialektik/dialektik.md`, and `04-methodenlehre/methodenlehre.md` were written. Every quotation was checked programmatically:
+
+| Division | German quotations, verbatim on disk | English quotations from Meiklejohn/Carus, verbatim | Marked as own translation | Quotations with line locator L, checked against line and Akademie page |
+|---|---|---|---|---|
+| Aesthetic | 29 | 13 | 22 | 25 ok, 0 doubtful |
+| Analytic | 43 | 19 | 28 | 30 ok, 0 doubtful |
+| Dialectic | 24 | 17 | 11 | 15 ok, 0 doubtful |
+| Doctrine of Method | 12 | 6 | 7 | 11 ok, 0 doubtful |
+
+Across the whole repository: 252 German quotations and 117 English quotations from translations on disk found verbatim; 0 unresolved mismatches; 0 A/B page numbers (Hg2). Strings in quotation marks that are terms, titles, instructions, or modern phrases (e.g. "Write it all.") are not quotations.
+
+Passages newly drawn on beyond § 3: Aesthetic AA III 049–073, AA II 377–378; Analytic AA III 074–076, 093, 108, 133–136, 166–168, 190–192, AA IV 068–078, AA IV 260; Dialectic AA III 234–235, 262–263, 281, 308–309, 401, 406–407; Doctrine of Method AA III 466–467, 517, 538, AA VIII 037, 426, AA VI 331.
+
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
 1. **A/B-Randpaginierung** der *Kritik der reinen Vernunft* — keine beschaffte Datei druckt A/B-Seitenzahlen (Hg2).
