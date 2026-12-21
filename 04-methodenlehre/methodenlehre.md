@@ -115,6 +115,13 @@ Für die künstliche Intelligenz folgt: die Zuversicht, mit der ein System eine 
 
 ---
 
+### 7.1 Formale Ableitung und Construction in der Anschauung
+
+Die Disciplin der reinen Vernunft im dogmatischen Gebrauche unterscheidet die philosophische von der mathematischen Erkenntniß: „Die philosophische Erkenntniß ist die Vernunfterkenntniß aus Begriffen, die mathematische aus der Construction der Begriffe.“ (`de-krv-1787-B-aa03.txt`, AA III 469:08–09, L15696–15697). Die neuere Logik hat die formale Ableitung so weit ausgebildet, daß Russell urtheilen konnte: "Kant, having observed that the geometers of his day could not prove their theorems by unaided argument, but required an appeal to the figure" (`logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt`, L1079) — *eigene Übersetzung:* „Kant, der bemerkt hatte, daß die Geometer seiner Zeit ihre Lehrsätze nicht durch bloßes Schließen beweisen konnten, sondern einer Berufung auf die Figur bedurften“; und "The whole trend of modern mathematics, with its increased pursuit of rigour, has been against this Kantian theory." (ebd., L1079) — *eigene Übersetzung:* „Die ganze Richtung der neueren Mathematik, mit ihrem gesteigerten Streben nach Strenge, ist gegen diese Kantische Lehre gegangen.“
+
+Dies ist ernst zu nehmen. Ein formaler Beweis in Lean, wie die in § 7 geprüften, ist eine Ableitung nach Regeln, die maschinell geprüft werden kann; er beruft sich nicht auf eine Figur. Soweit die Strenge eines Beweises darin besteht, daß jeder Schritt nach einer angegebenen Regel erfolgt, hat die formale Ableitung geleistet, was ich der Construction zuschrieb. Doch die Disciplin fragt nicht nur nach der Strenge, sondern nach dem Gebrauch: ob die reine Vernunft im dogmatischen Gebrauch ihre Begriffe über die Grenzen möglicher Erfahrung hinaus erweitern darf. Ein formal gültiger Beweis, dessen Grundbegriffe keinen Gegenstand in möglicher Erfahrung haben, ist darum nicht schon Erkenntniß eines Gegenstandes. Die Lean-Sätze oben zeigen die Form meiner Unterscheidungen; sie geben keinen Gegenstand, wo keiner gegeben ist. In diesem Sinne bleibt die Disciplin bestehen, auch wenn die Mathematik ihre Beweise nicht mehr durch die Figur führt: sie verbietet, aus der bloßen Form eines Schlusses auf das Dasein dessen zu schließen, wovon er handelt.
+
+
 # Doctrine of Method
 
 ## § 1. The Discipline of Pure Reason
@@ -225,8 +232,19 @@ For artificial intelligence it follows: the confidence with which a system issue
 
 ---
 
+### 7.1 Formal derivation and construction in intuition
+
+The Discipline of Pure Reason in dogmatic employment distinguishes philosophical from mathematical knowledge: „Die philosophische Erkenntniß ist die Vernunfterkenntniß aus Begriffen, die mathematische aus der Construction der Begriffe.“ (`de-krv-1787-B-aa03.txt`, AA III 469:08–09, L15696–15697) — "Philosophical cognition is the cognition of reason by means of conceptions; mathematical cognition is cognition by means of the construction of conceptions." (Meiklejohn, `en-krv-meiklejohn-pg4280.txt`, L17649–17651). Modern logic has developed formal derivation so far that Russell could judge: "Kant, having observed that the geometers of his day could not prove their theorems by unaided argument, but required an appeal to the figure" (`logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt`, L1079); and "The whole trend of modern mathematics, with its increased pursuit of rigour, has been against this Kantian theory." (ibid., L1079).
+
+This is to be taken seriously. A formal proof in Lean, like those checked in § 7, is a derivation according to rules that can be checked mechanically; it does not appeal to a figure. So far as the rigour of a proof consists in every step proceeding according to a stated rule, formal derivation has achieved what I ascribed to construction. Yet the Discipline asks not only about rigour, but about employment: whether pure reason in its dogmatic employment may extend its concepts beyond the bounds of possible experience. A formally valid proof whose fundamental concepts have no object in possible experience is not thereby knowledge of an object. The Lean theorems above show the form of my distinctions; they give no object where none is given. In this sense the Discipline stands, even if mathematics no longer conducts its proofs by the figure: it forbids inferring, from the mere form of an inference, the existence of that of which it treats.
+
+
 ## Hinweis zu den Anführungen / Note on citations
 
 Alle deutschen Anführungen in diesem Theil wurden am 20. December 2026 wortgetreu an den Dateien unter `/workspace/kant-seed/sources/` geprüft. Keine A/B-Randpaginierung wird als geprüft ausgegeben (Regel Hg2). Englische Anführungen stammen entweder wortgetreu aus J. M. D. Meiklejohn (`en-krv-meiklejohn-pg4280.txt`, mit Zeilenangabe) oder sind als eigene Übersetzung (*own translation*) gekennzeichnet. Für die *Metaphysik der Sitten* und den Aufsatz über das Lügen liegt keine gemeinfreie englische Übersetzung auf der Arbeitsplatte vor; die Wiedergabe ist eigene Übersetzung. Quellen zur künstlichen Intelligenz sind NOT YET FETCHED.
 
 *All German quotations in this division were verified verbatim on 20 December 2026 against the files under `/workspace/kant-seed/sources/`. No A/B marginal pagination is presented as verified (rule Hg2). English quotations are either verbatim from J. M. D. Meiklejohn (`en-krv-meiklejohn-pg4280.txt`, with line numbers) or marked as own translation. For the *Metaphysics of Morals* and the essay on lying no public-domain English translation is on the work disk; the rendering is own translation. Sources on artificial intelligence are NOT YET FETCHED.*
+
+Nachtrag vom 20. December 2026: Die Anführungen aus den neueren Quellen zu Logik, Geometrie und Raumzeit in diesem Theil sind wortgetreu an den Dateien unter `/workspace/kant-likeness/sources/` geprüft und nennen Datei und Zeile („L“). Deutsche Wiedergaben englischer Urschriften sind als *eigene Übersetzung* gekennzeichnet; englische Wiedergaben deutscher Urschriften stammen aus einer gemeinfreien Übersetzung auf der Platte oder sind als *own translation* gekennzeichnet.
+
+*Addendum of 20 December 2026: the quotations from the modern sources on logic, geometry, and spacetime in this division were verified verbatim against the files under `/workspace/kant-likeness/sources/` and name file and line ("L"). German renderings of English originals are marked *eigene Übersetzung*; English renderings of German originals come from a public-domain translation on disk or are marked *own translation*.*

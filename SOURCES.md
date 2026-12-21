@@ -104,7 +104,7 @@ Jede Stelle wurde am 19. December 2026 in der genannten Datei nachgelesen. Deuts
 | 10 | „wenn ich fünf Punkte hinter einander setze: ..... , ist dieses ein Bild / von der Zahl fünf.“ | AA III 135:29–30 | L4237–4238 | eigene Übersetzung |
 | 11 | „Alle Veränderungen geschehen nach dem Gesetze der Verknüpfung / der Ursache und Wirkung.“ | AA III 166:32–33 | L5355–5356 | eigene Übersetzung |
 | 12 | „Widerlegung des Idealismus.“ | AA III 190:24 | L6220 | — |
-| 13 | „daß selbst unsere innere dem Cartesius unbezweifelte / Erfahrung nur unter Voraussetzung äußerer Erfahrung möglich sei.“ | AA III 191:15–16 | L6236–6237 | eigene Übersetzung |
+| 13 | „daß selbst unsere innere dem Cartesius unbezweifelte / Erfahrung nur unter Voraussetzung äußerer Erfahrung möglich sei.“ | AA III 191:15–16 | L6242–6243 | eigene Übersetzung |
 | 14 | „Wir haben oben die Dialektik überhaupt eine Logik des Scheins / genannt.“ | AA III 234:09–10 | L7759–7760 | Meiklejohn: „as a logic of illusion“ L5103 |
 | 15 | „Ein transscendentaler Paralogismus aber hat einen transscendentalen / Grund, der Form nach falsch zu schließen.“ | AA III 262:25–26 | L8770–8771 | eigene Übersetzung |
 | 16 | „Die Antinomie der reinen Vernunft.“ | AA III 281:12 | L9367 | eigene Übersetzung |
@@ -140,7 +140,7 @@ Every passage was reread on 19 December 2026 in the file named. German from `de-
 | 10 | "wenn ich fünf Punkte hinter einander setze: ..... , ist dieses ein Bild / von der Zahl fünf." | AA III 135:29–30 | L4237–4238 | own translation |
 | 11 | "Alle Veränderungen geschehen nach dem Gesetze der Verknüpfung / der Ursache und Wirkung." | AA III 166:32–33 | L5355–5356 | own translation |
 | 12 | "Widerlegung des Idealismus." | AA III 190:24 | L6220 | — |
-| 13 | "daß selbst unsere innere dem Cartesius unbezweifelte / Erfahrung nur unter Voraussetzung äußerer Erfahrung möglich sei." | AA III 191:15–16 | L6236–6237 | own translation |
+| 13 | "daß selbst unsere innere dem Cartesius unbezweifelte / Erfahrung nur unter Voraussetzung äußerer Erfahrung möglich sei." | AA III 191:15–16 | L6242–6243 | own translation |
 | 14 | "Wir haben oben die Dialektik überhaupt eine Logik des Scheins / genannt." | AA III 234:09–10 | L7759–7760 | Meiklejohn: "as a logic of illusion" L5103 |
 | 15 | "Ein transscendentaler Paralogismus aber hat einen transscendentalen / Grund, der Form nach falsch zu schließen." | AA III 262:25–26 | L8770–8771 | own translation |
 | 16 | "Die Antinomie der reinen Vernunft." | AA III 281:12 | L9367 | own translation |
@@ -198,6 +198,35 @@ Am 20. December 2026 wurden die Lean-4-Abschnitte (Ästhetik § 9, Analytik § 1
 
 On 20 December 2026 the Lean 4 sections (Aesthetic § 9, Analytic § 10, Dialectic § 7, Doctrine of Method § 7, Preface § 7) and the remark on modern notions of space and time (Aesthetic § 10, Analytic § 10.4, Dialectic § 7.3) were added. Across the whole repository: 268 German quotations and 129 English quotations from translations on disk found verbatim; 91 marked as own translation; 0 unresolved mismatches (Drew Arrowood's instruction is not a quotation); 0 A/B page numbers (Hg2). The quotations in the comments of the Lean files were also checked verbatim. The previously unmarked own English wording in `01-aesthetik/README.md` is now marked *own translation*.
 
+## 3c. Quellen der neueren Logik und zu Raum und Zeit (20. December 2026)
+
+Auf Drew Arrowoods Wort „Fetch what you want on logic and spacetime“ und „Do so.“ wurden geprüfte Anführungen aus dem Regal `/workspace/kant-likeness/sources/` in die Kapitel eingearbeitet: Ästhetik § 9.3 und § 10.7, Analytik § 10.5, Dialektik § 7.4, Methodenlehre § 7.1. Die Pfade unten gelten relativ zu `/workspace/kant-likeness/sources/`. Alle Texte sind in den Vereinigten Staaten gemeinfrei (erschienen vor 1931).
+
+| Datei | Werk / Ausgabe | Sprache | Zeilen | Gebrauch |
+|---|---|---|---|---|
+| `spacetime/riemann-1854-hypothesen-geometrie-de-wilkins-ia.txt` | Riemann, *Ueber die Hypothesen, welche der Geometrie zu Grunde liegen* (1854/1868), Abschrift D. R. Wilkins | deutsch | 756 | Ästhetik § 9.3, § 10.7; Dialektik § 7.4 |
+| `spacetime/riemann-1873-on-the-hypotheses-clifford-en-ia-ocr.txt` | Riemann, *On the Hypotheses which lie at the Bases of Geometry*, übers. W. K. Clifford (Nature 1873; *Mathematical Papers* 1882), OCR | englisch | 687 | englische Wiedergabe Riemanns; beschädigte Stellen (*ooly*, *imhoundedi)ess*) nicht angeführt, dort eigene Übersetzung |
+| `spacetime/lobachevsky-1891-geometrical-researches-parallels-halsted-en-ia-ocr.txt` | Lobatschewsky, *Geometrical Researches on the Theory of Parallels* (Berlin 1840), übers. G. B. Halsted (1891), OCR | englisch | 5.056 | Ästhetik § 10.7 |
+| `spacetime/poincare-1905-science-and-hypothesis-greenstreet-en-pg37157.txt` | Poincaré, *Science and Hypothesis*, übers. W. J. Greenstreet (1905), Project Gutenberg Nr. 37157 | englisch | 8.648 | Ästhetik § 10.7 |
+| `spacetime/russell-1897-essay-foundations-of-geometry-en-pg52091.txt` | Russell, *An Essay on the Foundations of Geometry* (1897), Project Gutenberg Nr. 52091 | englisch | 8.746 | Ästhetik § 10.7 |
+| `spacetime/einstein-1905-zur-elektrodynamik-bewegter-koerper-de-wikisource.txt` | Einstein, *Zur Elektrodynamik bewegter Körper* (Annalen der Physik 1905), Wikisource | deutsch | 675 | Ästhetik § 10.7; Analytik § 10.5 |
+| `spacetime/einstein-1920-relativity-special-general-lawson-en-pg30155.txt` | Einstein, *Relativity: The Special and the General Theory*, übers. R. W. Lawson (1920), Project Gutenberg Nr. 30155 | englisch | 3.762 | Ästhetik § 10.7; Analytik § 10.5; Dialektik § 7.4 |
+| `spacetime/einstein-1916-grundlage-allgemeinen-relativitaetstheorie-de-annalen-ia-ocr.txt` | Einstein, *Die Grundlage der allgemeinen Relativitätstheorie* (Annalen der Physik 1916), OCR | deutsch | 4.590 | Ästhetik § 10.7 (nur saubere Stellen; *g,,* steht für g mit zwei Zeigern) |
+| `spacetime/einstein-1916-foundation-generalised-theory-bose-en-wikisource.txt` | Einstein, *The Foundation of the Generalised Theory of Relativity*, übers. S. N. Bose (1920), Wikisource | englisch | 1.569 | Ästhetik § 10.7 |
+| `spacetime/einstein-1922-sidelights-on-relativity-en-pg7333.txt` | Einstein, *Sidelights on Relativity* (1922; enthält *Geometrie und Erfahrung*, 1921), Project Gutenberg Nr. 7333 | englisch | 911 | Ästhetik § 10.7 |
+| `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Minkowski, *Raum und Zeit* (Vortrag 1908; Druck 1909), Wikisource | deutsch | 278 | Ästhetik § 10.7 |
+| `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, übers. M. N. Saha und S. N. Bose (1920), Project Gutenberg Nr. 66944 | englisch | 9.234 | englische Wiedergabe Minkowskis |
+| `logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt` | Frege, *Die Grundlagen der Arithmetik* (1884), Project Gutenberg Nr. 48312 | deutsch | 5.035 | Analytik § 10.5 |
+| `logic/hilbert-1902-foundations-of-geometry-townsend-en-pg17384.txt` | Hilbert, *The Foundations of Geometry* (1899), übers. E. J. Townsend (1902), Project Gutenberg Nr. 17384 | englisch | 4.334 | Analytik § 10.5 |
+| `logic/cantor-1915-contributions-transfinite-numbers-jourdain-en-ia-ocr.txt` | Cantor, *Contributions to the Founding of the Theory of Transfinite Numbers*, übers. P. E. B. Jourdain (1915), OCR | englisch | 8.865 | Dialektik § 7.4 |
+| `logic/dedekind-1901-essays-on-the-theory-of-numbers-beman-en-pg21016.txt` | Dedekind, *Essays on the Theory of Numbers*, übers. W. W. Beman (1901), Project Gutenberg Nr. 21016 | englisch | 3.599 | Dialektik § 7.4 |
+| `logic/russell-1903-principles-of-mathematics-en-ia-ocr.txt` | Russell, *The Principles of Mathematics* (1903), OCR | englisch | 28.770 | Dialektik § 7.4 |
+| `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt` | Russell, *Introduction to Mathematical Philosophy* (1919), Project Gutenberg Nr. 41654 | englisch | 1.699 | Dialektik § 7.4; Methodenlehre § 7.1 |
+
+Auf dem Regal liegen ferner, hier aber nicht angeführt: `logic/frege-1892-ueber-sinn-und-bedeutung-de-ia-FRAGMENT-pp25-36.txt` (Bruchstück) und `spacetime/poincare-1913-foundations-of-science-halsted-en-pg39713.txt`.
+
+Prüfung: 97 Anführungen aus diesem Regal (deutsche und englische Hälften zusammen, Wiederholungen mitgezählt) wurden maschinell wortgetreu gegen die genannte Datei und die angegebene Zeile geprüft; 0 Abweichungen. Im ganzen Repositorium: 283 deutsche Kant-Anführungen und 134 englische Kant-Anführungen aus Übersetzungen auf der Platte wortgetreu; 0 ungeklärte Abweichungen; 0 A/B-Seitenzahlen (Hg2). Deutsche Wiedergaben englischer Urschriften sind als *eigene Übersetzung* gekennzeichnet; englische Wiedergaben deutscher Urschriften stammen aus Clifford, Lawson, Bose oder Saha/Bose, wo deren Text sauber ist, sonst eigene Übersetzung (*own translation*).
+
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
 1. **A/B-Randpaginierung** der *Kritik der reinen Vernunft* — keine beschaffte Datei druckt A/B-Seitenzahlen (Hg2).
@@ -205,9 +234,39 @@ On 20 December 2026 the Lean 4 sections (Aesthetic § 9, Analytic § 10, Dialect
 3. **Georg Forsters und J. G. Herders Entgegnungen zur Rassenfrage** (N3).
 4. Englisch für: *Der Streit der Fakultäten*; *Racen* (1775); *teleologische Principien* (1788); *Gegenden im Raume* (1768); *Die Metaphysik der Sitten* (AA VI). Bis dahin eigene Übersetzung, gekennzeichnet.
 5. **Quellen zur künstlichen Intelligenz** (Aufsätze zu Sprachmodellen, Tokenisierung, Aufmerksamkeit, Hallucination) — für dieses Repositorium noch nicht beschafft und geprüft; Aussagen über KI-Verfahren sind hier allgemeine Beschreibungen und keine Anführungen.
-6. **Quellen der neueren Mathematik und Physik** (nichteuklidische Geometrie, Relativitätstheorie, Thermodynamik, Quantenmechanik, Kosmologie) — für dieses Repositorium nicht beschafft; die Anmerkungen über neuere Begriffe von Raum und Zeit (Ästhetik § 10, Analytik § 10.4, Dialektik § 7.3) sind allgemeine Beschreibungen und enthalten keine Anführungen daraus.
+6. **Thermodynamik und Quantenmechanik** (darunter Boltzmann, Verschränkung) — nicht beschafft; Ästhetik § 10.4 bleibt allgemeine Beschreibung ohne Anführungen. Die Quellen der nichteuklidischen Geometrie, der Relativitätstheorie, der neueren Logik und der relativistischen Kosmologie sind seit dem 20. December 2026 beschafft und in § 3c verzeichnet.
+7. **Frege, *Begriffsschrift* (1879)**, **Frege, *Über Sinn und Bedeutung*** S. 37–50 und eine gemeinfreie englische Übersetzung davon, **Weyl, *Space—Time—Matter***, sowie die deutschen Urschriften von Cantor, Dedekind und Hilbert — nicht beschafft oder wegen beschädigter Texterkennung nicht aufgenommen.
 
 ---
+
+## 3c. Sources of modern logic and on space and time (20 December 2026)
+
+On Drew Arrowood's words "Fetch what you want on logic and spacetime" and "Do so.", verified quotations from the shelf `/workspace/kant-likeness/sources/` were worked into the chapters: Aesthetic § 9.3 and § 10.7, Analytic § 10.5, Dialectic § 7.4, Doctrine of Method § 7.1. The paths below are relative to `/workspace/kant-likeness/sources/`. All texts are public domain in the United States (published before 1931).
+
+| File | Work / edition | Language | Lines | Use |
+|---|---|---|---|---|
+| `spacetime/riemann-1854-hypothesen-geometrie-de-wilkins-ia.txt` | Riemann, *Ueber die Hypothesen, welche der Geometrie zu Grunde liegen* (1854/1868), transcription by D. R. Wilkins | German | 756 | Aesthetic § 9.3, § 10.7; Dialectic § 7.4 |
+| `spacetime/riemann-1873-on-the-hypotheses-clifford-en-ia-ocr.txt` | Riemann, *On the Hypotheses which lie at the Bases of Geometry*, trans. W. K. Clifford (Nature 1873; *Mathematical Papers* 1882), OCR | English | 687 | English rendering of Riemann; damaged places (*ooly*, *imhoundedi)ess*) not quoted, there own translation |
+| `spacetime/lobachevsky-1891-geometrical-researches-parallels-halsted-en-ia-ocr.txt` | Lobachevsky, *Geometrical Researches on the Theory of Parallels* (Berlin 1840), trans. G. B. Halsted (1891), OCR | English | 5,056 | Aesthetic § 10.7 |
+| `spacetime/poincare-1905-science-and-hypothesis-greenstreet-en-pg37157.txt` | Poincaré, *Science and Hypothesis*, trans. W. J. Greenstreet (1905), Project Gutenberg No. 37157 | English | 8,648 | Aesthetic § 10.7 |
+| `spacetime/russell-1897-essay-foundations-of-geometry-en-pg52091.txt` | Russell, *An Essay on the Foundations of Geometry* (1897), Project Gutenberg No. 52091 | English | 8,746 | Aesthetic § 10.7 |
+| `spacetime/einstein-1905-zur-elektrodynamik-bewegter-koerper-de-wikisource.txt` | Einstein, *Zur Elektrodynamik bewegter Körper* (Annalen der Physik 1905), Wikisource | German | 675 | Aesthetic § 10.7; Analytic § 10.5 |
+| `spacetime/einstein-1920-relativity-special-general-lawson-en-pg30155.txt` | Einstein, *Relativity: The Special and the General Theory*, trans. R. W. Lawson (1920), Project Gutenberg No. 30155 | English | 3,762 | Aesthetic § 10.7; Analytic § 10.5; Dialectic § 7.4 |
+| `spacetime/einstein-1916-grundlage-allgemeinen-relativitaetstheorie-de-annalen-ia-ocr.txt` | Einstein, *Die Grundlage der allgemeinen Relativitätstheorie* (Annalen der Physik 1916), OCR | German | 4,590 | Aesthetic § 10.7 (clean places only; *g,,* stands for g with two indices) |
+| `spacetime/einstein-1916-foundation-generalised-theory-bose-en-wikisource.txt` | Einstein, *The Foundation of the Generalised Theory of Relativity*, trans. S. N. Bose (1920), Wikisource | English | 1,569 | Aesthetic § 10.7 |
+| `spacetime/einstein-1922-sidelights-on-relativity-en-pg7333.txt` | Einstein, *Sidelights on Relativity* (1922; contains *Geometry and Experience*, 1921), Project Gutenberg No. 7333 | English | 911 | Aesthetic § 10.7 |
+| `spacetime/minkowski-1908-raum-und-zeit-de-wikisource.txt` | Minkowski, *Raum und Zeit* (lecture 1908; printed 1909), Wikisource | German | 278 | Aesthetic § 10.7 |
+| `spacetime/einstein-minkowski-1920-principle-of-relativity-saha-bose-en-pg66944.txt` | *The Principle of Relativity*, trans. M. N. Saha and S. N. Bose (1920), Project Gutenberg No. 66944 | English | 9,234 | English rendering of Minkowski |
+| `logic/frege-1884-grundlagen-der-arithmetik-de-pg48312.txt` | Frege, *Die Grundlagen der Arithmetik* (1884), Project Gutenberg No. 48312 | German | 5,035 | Analytic § 10.5 |
+| `logic/hilbert-1902-foundations-of-geometry-townsend-en-pg17384.txt` | Hilbert, *The Foundations of Geometry* (1899), trans. E. J. Townsend (1902), Project Gutenberg No. 17384 | English | 4,334 | Analytic § 10.5 |
+| `logic/cantor-1915-contributions-transfinite-numbers-jourdain-en-ia-ocr.txt` | Cantor, *Contributions to the Founding of the Theory of Transfinite Numbers*, trans. P. E. B. Jourdain (1915), OCR | English | 8,865 | Dialectic § 7.4 |
+| `logic/dedekind-1901-essays-on-the-theory-of-numbers-beman-en-pg21016.txt` | Dedekind, *Essays on the Theory of Numbers*, trans. W. W. Beman (1901), Project Gutenberg No. 21016 | English | 3,599 | Dialectic § 7.4 |
+| `logic/russell-1903-principles-of-mathematics-en-ia-ocr.txt` | Russell, *The Principles of Mathematics* (1903), OCR | English | 28,770 | Dialectic § 7.4 |
+| `logic/russell-1919-introduction-to-mathematical-philosophy-en-pg41654.txt` | Russell, *Introduction to Mathematical Philosophy* (1919), Project Gutenberg No. 41654 | English | 1,699 | Dialectic § 7.4; Doctrine of Method § 7.1 |
+
+Also on the shelf, but not quoted here: `logic/frege-1892-ueber-sinn-und-bedeutung-de-ia-FRAGMENT-pp25-36.txt` (fragment) and `spacetime/poincare-1913-foundations-of-science-halsted-en-pg39713.txt`.
+
+Verification: 97 quotations from this shelf (German and English halves together, repetitions counted) were checked programmatically verbatim against the named file and the stated line; 0 mismatches. Across the whole repository: 283 German Kant quotations and 134 English Kant quotations from translations on disk verbatim; 0 unresolved mismatches; 0 A/B page numbers (Hg2). German renderings of English originals are marked *eigene Übersetzung*; English renderings of German originals come from Clifford, Lawson, Bose, or Saha/Bose where their text is clean, otherwise own translation.
 
 ## 4. NOT YET FETCHED / MISSING (may not be quoted)
 
@@ -216,4 +275,5 @@ On 20 December 2026 the Lean 4 sections (Aesthetic § 9, Analytic § 10, Dialect
 3. **Georg Forster's and J. G. Herder's replies on race** (N3).
 4. English for: *The Conflict of the Faculties*; *Races* (1775); *Teleological Principles* (1788); *Directions in Space* (1768); *The Metaphysics of Morals* (AA VI). Until then, own translation, marked.
 5. **Sources on artificial intelligence** (papers on language models, tokenization, attention, hallucination) — not yet fetched and verified for this repository; statements about AI procedures here are general descriptions, not quotations.
-6. **Sources of modern mathematics and physics** (non-Euclidean geometry, relativity, thermodynamics, quantum mechanics, cosmology) — not fetched for this repository; the remarks on modern notions of space and time (Aesthetic § 10, Analytic § 10.4, Dialectic § 7.3) are general descriptions and contain no quotations from them.
+6. **Thermodynamics and quantum mechanics** (including Boltzmann, entanglement) — not fetched; Aesthetic § 10.4 remains a general description without quotations. The sources of non-Euclidean geometry, relativity, modern logic, and relativistic cosmology have been fetched since 20 December 2026 and are listed in § 3c.
+7. **Frege, *Begriffsschrift* (1879)**, **Frege, *Über Sinn und Bedeutung*** pp. 37–50 and a public-domain English translation of it, **Weyl, *Space—Time—Matter***, and the German originals of Cantor, Dedekind, and Hilbert — not fetched or not included because of damaged OCR.
