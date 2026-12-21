@@ -266,6 +266,32 @@ Auf Drew Arrowoods Wort „Continue“ wurden geprüfte A/B-Seitenzahlen neben d
 
 Prüfung: 33 Regal-Anführungen aus `computability/` (8 Boole, 8 Shannon, 17 Turing; deutsche und englische Hälften zusammen, Wiederholungen mitgezählt), 0 Abweichungen. Regal insgesamt: 190 Anführungen, 0 Abweichungen. Im ganzen Repositorium: 223 deutsche und 61 englische Kant-Anführungen, die einer Quelle auf der Platte zugeordnet sind, wortgetreu gefunden; 0 Abweichungen; 285 geprüfte A/B-Angaben.
 
+## 3f. Gesprächspartner und Kritiker; Kants Logik und Anthropologie (21. December 2026)
+
+Auf Drew Arrowoods Wort „Yes“ wurden Anführungen aus den Regalen `/workspace/kant-likeness/sources/interlocutors/` und `kant-corpus/` eingearbeitet: Newton (*Principia*, Scholium und General Scholium) und Leibniz–Clarke in Ästhetik § 5.1; Hume (*Enquiry* und *Treatise*), Schopenhauer und die *Jäsche-Logik* in der Analytik (§ 2, § 4, § 7); die *Anthropologie* in Analytik § 4; Hegel (*Glauben und Wissen*, 1802) in Dialektik § 5; die vierte Frage der *Jäsche-Logik* neben den drei Fragen des Kanons (A 805/B 833) in Methodenlehre § 3. Pfade relativ zu `/workspace/kant-likeness/sources/`. Kein OCR.
+
+| Datei | Werk / Ausgabe | Zeilen | SHA-256 (Anfang) | Gebrauch |
+|---|---|---:|---|---|
+| `interlocutors/newton-1846-principia-motte-chittenden-en-pg76404.txt` | Isaac Newton, *Principia*, Motte-Übersetzung, erste amerikanische Ausgabe 1846, Project Gutenberg Nr. 76404; englisch, gemeinfrei | 29.440 | `c77e9046de341955…` | Ästhetik § 5.1 |
+| `interlocutors/leibniz-clarke-1715-1716-correspondance-janet-1900-fr-wikisource.txt` | Leibniz–Clarke-Briefwechsel (1715–1716), französisch, Janet-Ausgabe Paris 1900, Wikisource | 3.474 | `a875e0e2bbae1ec1…` | Ästhetik § 5.1 |
+| `interlocutors/hume-1748-enquiry-concerning-human-understanding-en-pg9662.txt` | David Hume, *An Enquiry Concerning Human Understanding* (1748), Project Gutenberg Nr. 9662; englisch, gemeinfrei | 6.549 | `647459bc720d0fe0…` | Analytik § 7 |
+| `interlocutors/hume-1739-treatise-of-human-nature-en-pg4705.txt` | David Hume, *A Treatise of Human Nature* (1739), Project Gutenberg Nr. 4705; englisch, gemeinfrei | 22.010 | `9ff6a457b5b72d6e…` | Analytik § 4 |
+| `interlocutors/schopenhauer-kritik-der-kantischen-philosophie-anhang-de-pgde-grisebach.txt` | Arthur Schopenhauer, *Kritik der Kantischen Philosophie* (Anhang zu *Die Welt als Wille und Vorstellung*, Bd. I), deutsch, Projekt Gutenberg-DE, Grisebach | 362 | `e8caf2570cba3e53…` | Analytik § 2 |
+| `interlocutors/schopenhauer-world-as-will-and-idea-vol2-haldane-kemp-en-pg40097.txt` | Schopenhauer, *The World as Will and Idea*, Bd. II, übers. Haldane–Kemp, Project Gutenberg Nr. 40097; englisch, gemeinfrei | 15.446 | `64af00403968a724…` | Analytik § 2 (englische Wiedergabe Schopenhauers) |
+| `interlocutors/hegel-1802-glauben-und-wissen-de-pgde-lasson.txt` | G. W. F. Hegel, *Glauben und Wissen* (1802), deutsch, Projekt Gutenberg-DE, Vorlage Lasson | 407 | `ad5639474ee96d4b…` | Dialektik § 5 |
+| `kant-corpus/de-logik-jaesche-1800-aa09.txt` | Immanuel Kants *Logik*, hg. Jäsche (1800), AA IX 1–150, Bonner Kant-Korpus | 4.694 | `634d6f75cf76ffc2…` | Analytik § 2; Methodenlehre § 3 |
+| `kant-corpus/de-anthropologie-1798-aa07.txt` | *Anthropologie in pragmatischer Hinsicht* (1798), AA VII 117–333, Bonner Kant-Korpus | 7.128 | `94709659075de16a…` | Analytik § 4 |
+
+**Newton und das Ding an sich (Nw4).** Mottes Wortlaut ist "I frame no hypotheses"; die Ästhetik unterscheidet diesen Satz ausdrücklich vom Ding an sich als Grenzbegriff.
+
+**Leibniz–Clarke.** Leibniz wird nur nach der französischen Fassung angeführt; die deutschen und englischen Wiedergaben sind eigene Übersetzungen, gekennzeichnet. Clarkes englische Übersetzung von 1717 bleibt NOT YET FETCHED.
+
+**Hegel (Hg1).** Hegel wird angeführt, um die kritische Grenze gegen die Aufhebung in den absoluten Idealismus zu vertheidigen, nicht um sie aufzugeben.
+
+**Englisch zu Logik und Anthropologie.** Gemeinfreie englische Fassungen der *Jäsche-Logik* und der *Anthropologie* sind nicht beschafft; die englischen Wiedergaben sind eigene Übersetzungen, gekennzeichnet.
+
+`verify_quotes.py` erkennt nun auch `interlocutors/` und `kant-corpus/` als Regalpfade. Prüfung: 47 neue Regal-Anführungen (39 aus `interlocutors/`: 6 Newton, 4 Leibniz–Clarke, 8 Hume *Enquiry*, 4 Hume *Treatise*, 6 Schopenhauer deutsch, 3 Haldane–Kemp, 8 Hegel; 8 aus `kant-corpus/`: 6 *Jäsche-Logik*, 2 *Anthropologie*; deutsche und englische Hälften zusammen, Wiederholungen mitgezählt), 0 Abweichungen. Regal insgesamt: 237 Anführungen, 0 Abweichungen. Im ganzen Repositorium: 236 deutsche und 61 englische Kant-Anführungen, die einer Quelle auf der Platte zugeordnet sind, wortgetreu gefunden; 0 Abweichungen; 299 geprüfte A/B-Angaben, 0 nicht rückbestätigt.
+
 ## 4. NOT YET FETCHED / MISSING (darf nicht angeführt werden)
 
 1. ~~**A/B-Randpaginierung** der *Kritik der reinen Vernunft*~~ — seit dem 21. December 2026 beschafft und in § 3e verzeichnet; die A/B-Seitenzahlen stehen neben AA III / AA IV.
@@ -276,6 +302,8 @@ Prüfung: 33 Regal-Anführungen aus `computability/` (8 Boole, 8 Shannon, 17 Tur
 6. **Quantenmechanik nach 1925, Verschränkung und der Satz von Bell** — nicht beschafft; was Ästhetik § 10.4 über die Verschränkung sagt, bleibt allgemeine Beschreibung ohne Anführungen. Die classische Thermodynamik (Clausius 1867, Boltzmann) und die frühe Quantentheorie (Planck 1914, Einstein 1905, Lichtquanten) sind seit dem 20. December 2026 beschafft und in § 3d verzeichnet; die Quellen der nichteuklidischen Geometrie, der Relativitätstheorie, der neueren Logik und der relativistischen Kosmologie in § 3c. Ebenfalls nicht beschafft: Clausius' deutsche Abhandlung von 1865 und Plancks deutsche *Vorlesungen über die Theorie der Wärmestrahlung*.
 7. **Frege, *Begriffsschrift* (1879)**, **Frege, *Über Sinn und Bedeutung*** S. 37–50 und eine gemeinfreie englische Übersetzung davon, **Weyl, *Space—Time—Matter***, sowie die deutschen Urschriften von Cantor, Dedekind und Hilbert — nicht beschafft oder wegen beschädigter Texterkennung nicht aufgenommen.
 8. **Gödel (1931)**, **Turing (1936/37)**, **Church (1936)** und **Post (1936)** — nicht beschafft (nur fehlerhafte OCR-Fassungen oder keine offen lizenzierte Textfassung); NOT YET FETCHED, nicht angeführt.
+9. **Clarkes englische Übersetzung des Leibniz–Clarke-Briefwechsels (1717)** — nur fehlerhafte OCR-Fassungen; NOT YET FETCHED. Leibniz wird nach der französischen Janet-Ausgabe (1900) angeführt (§ 3f).
+10. **Englisch zur *Jäsche-Logik* (AA IX) und zur *Anthropologie* (AA VII)** — nur OCR-Fassungen; NOT YET FETCHED; englische Wiedergaben eigene Übersetzung, gekennzeichnet.
 
 ---
 
@@ -347,6 +375,32 @@ On Drew Arrowood's word "Continue", verified A/B page numbers were placed beside
 
 Verification: 33 shelf quotations from `computability/` (8 Boole, 8 Shannon, 17 Turing; German and English halves together, repetitions counted), 0 mismatches. Shelf in total: 190 quotations, 0 mismatches. Across the whole repository: 223 German and 61 English Kant quotations assigned to a source on disk, found verbatim; 0 mismatches; 285 verified A/B labels.
 
+## 3f. Interlocutors and critics; Kant's Logic and Anthropology (21 December 2026)
+
+On Drew Arrowood's word "Yes", quotations from the shelves `/workspace/kant-likeness/sources/interlocutors/` and `kant-corpus/` were worked in: Newton (*Principia*, Scholium and General Scholium) and Leibniz–Clarke in Aesthetic § 5.1; Hume (*Enquiry* and *Treatise*), Schopenhauer, and the *Jäsche Logic* in the Analytic (§ 2, § 4, § 7); the *Anthropology* in Analytic § 4; Hegel (*Faith and Knowledge*, 1802) in Dialectic § 5; the fourth question of the *Jäsche Logic* beside the three questions of the Canon (A 805/B 833) in Doctrine of Method § 3. Paths are relative to `/workspace/kant-likeness/sources/`. No OCR.
+
+| File | Work / edition | Lines | SHA-256 (prefix) | Used for |
+|---|---|---:|---|---|
+| `interlocutors/newton-1846-principia-motte-chittenden-en-pg76404.txt` | Isaac Newton, *Principia*, Motte translation, first American edition 1846, Project Gutenberg No. 76404; English, public domain | 29,440 | `c77e9046de341955…` | Aesthetic § 5.1 |
+| `interlocutors/leibniz-clarke-1715-1716-correspondance-janet-1900-fr-wikisource.txt` | Leibniz–Clarke correspondence (1715–1716), French, Janet edition Paris 1900, Wikisource | 3,474 | `a875e0e2bbae1ec1…` | Aesthetic § 5.1 |
+| `interlocutors/hume-1748-enquiry-concerning-human-understanding-en-pg9662.txt` | David Hume, *An Enquiry Concerning Human Understanding* (1748), Project Gutenberg No. 9662; English, public domain | 6,549 | `647459bc720d0fe0…` | Analytic § 7 |
+| `interlocutors/hume-1739-treatise-of-human-nature-en-pg4705.txt` | David Hume, *A Treatise of Human Nature* (1739), Project Gutenberg No. 4705; English, public domain | 22,010 | `9ff6a457b5b72d6e…` | Analytic § 4 |
+| `interlocutors/schopenhauer-kritik-der-kantischen-philosophie-anhang-de-pgde-grisebach.txt` | Arthur Schopenhauer, *Critique of the Kantian Philosophy* (appendix to *The World as Will and Representation*, Vol. I), German, Projekt Gutenberg-DE, Grisebach | 362 | `e8caf2570cba3e53…` | Analytic § 2 |
+| `interlocutors/schopenhauer-world-as-will-and-idea-vol2-haldane-kemp-en-pg40097.txt` | Schopenhauer, *The World as Will and Idea*, Vol. II, transl. Haldane–Kemp, Project Gutenberg No. 40097; English, public domain | 15,446 | `64af00403968a724…` | Analytic § 2 (English rendering of Schopenhauer) |
+| `interlocutors/hegel-1802-glauben-und-wissen-de-pgde-lasson.txt` | G. W. F. Hegel, *Faith and Knowledge* (1802), German, Projekt Gutenberg-DE, Lasson text | 407 | `ad5639474ee96d4b…` | Dialectic § 5 |
+| `kant-corpus/de-logik-jaesche-1800-aa09.txt` | Immanuel Kant's *Logic*, ed. Jäsche (1800), AA IX 1–150, Bonner Kant-Korpus | 4,694 | `634d6f75cf76ffc2…` | Analytic § 2; Doctrine of Method § 3 |
+| `kant-corpus/de-anthropologie-1798-aa07.txt` | *Anthropology from a Pragmatic Point of View* (1798), AA VII 117–333, Bonner Kant-Korpus | 7,128 | `94709659075de16a…` | Analytic § 4 |
+
+**Newton and the thing in itself (Nw4).** Motte's wording is "I frame no hypotheses"; the Aesthetic expressly distinguishes this sentence from the thing in itself as limiting concept.
+
+**Leibniz–Clarke.** Leibniz is quoted only from the French edition; the German and English renderings are own translations, marked. Clarke's English translation of 1717 remains NOT YET FETCHED.
+
+**Hegel (Hg1).** Hegel is quoted in order to defend the critical boundary against absorption into absolute idealism, not to give it up.
+
+**English of the Logic and the Anthropology.** Public-domain English versions of the *Jäsche Logic* and the *Anthropology* are not fetched; the English renderings are own translations, marked.
+
+`verify_quotes.py` now also recognizes `interlocutors/` and `kant-corpus/` as shelf paths. Verification: 47 new shelf quotations (39 from `interlocutors/`: 6 Newton, 4 Leibniz–Clarke, 8 Hume *Enquiry*, 4 Hume *Treatise*, 6 Schopenhauer German, 3 Haldane–Kemp, 8 Hegel; 8 from `kant-corpus/`: 6 *Jäsche Logic*, 2 *Anthropology*; German and English halves together, repetitions counted), 0 mismatches. Shelf in total: 237 quotations, 0 mismatches. Across the whole repository: 236 German and 61 English Kant quotations assigned to a source on disk, found verbatim; 0 mismatches; 299 verified A/B labels, 0 not re-derived.
+
 ## 4. NOT YET FETCHED / MISSING (may not be quoted)
 
 1. ~~**A/B marginal pagination** of the *Critique of Pure Reason*~~ — fetched since 21 December 2026 and listed in § 3e; the A/B page numbers stand beside AA III / AA IV.
@@ -357,3 +411,5 @@ Verification: 33 shelf quotations from `computability/` (8 Boole, 8 Shannon, 17 
 6. **Quantum mechanics after 1925, entanglement, and Bell's theorem** — not fetched; what Aesthetic § 10.4 says about entanglement remains a general description without quotations. Classical thermodynamics (Clausius 1867, Boltzmann) and early quantum theory (Planck 1914, Einstein 1905, light quanta) have been fetched since 20 December 2026 and are listed in § 3d; the sources of non-Euclidean geometry, relativity, modern logic, and relativistic cosmology in § 3c. Also not fetched: Clausius's German memoir of 1865 and Planck's German *Vorlesungen über die Theorie der Wärmestrahlung*.
 7. **Frege, *Begriffsschrift* (1879)**, **Frege, *Über Sinn und Bedeutung*** pp. 37–50 and a public-domain English translation of it, **Weyl, *Space—Time—Matter***, and the German originals of Cantor, Dedekind, and Hilbert — not fetched or not included because of damaged OCR.
 8. **Gödel (1931)**, **Turing (1936/37)**, **Church (1936)**, and **Post (1936)** — not fetched (only faulty OCR copies or no openly licensed text); NOT YET FETCHED, not quoted.
+9. **Clarke's English translation of the Leibniz–Clarke correspondence (1717)** — only faulty OCR copies; NOT YET FETCHED. Leibniz is quoted from the French Janet edition (1900) (§ 3f).
+10. **English of the *Jäsche Logic* (AA IX) and the *Anthropology* (AA VII)** — only OCR copies; NOT YET FETCHED; English renderings own translation, marked.

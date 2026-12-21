@@ -2,8 +2,8 @@
 """verify_quotes.py — check every quotation in the repo's Markdown files against the sources on disk.
 German quotes use „...“; English quotes attributed to a translation on disk use "...".
 Sources: Kant's works in /workspace/kant-seed/sources/; the logic and spacetime shelf and the shelf of critics, biology and physics in
-/workspace/kant-likeness/sources/{logic,spacetime,critics,biology,physics}/.
-A „...“ quotation is a Kant quotation unless its citation names a shelf file (logic/..., spacetime/..., critics/..., biology/... or physics/...);
+/workspace/kant-likeness/sources/{logic,spacetime,critics,biology,physics,computability,interlocutors,kant-corpus}/.
+A „...“ quotation is a Kant quotation unless its citation names a shelf file (logic/..., spacetime/..., critics/..., biology/..., physics/..., computability/..., interlocutors/... or kant-corpus/...);
 a "..." quotation is checked when it is attributed to Bernard (Kant) or to a shelf file/author.
 Every checked quotation must also occur inside the cited file lines L (with one line of tolerance).
 Normalization: whitespace collapsed; Gutenberg emphasis '=' and '_' removed; inline markers |p.l| and
@@ -40,13 +40,13 @@ kant={}
 for f in sorted(glob.glob(SRC+'*.txt')):
     kant[os.path.basename(f)]=norm(open(f,encoding='utf-8').read())
 shelf_paths={}
-for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'computability/*.txt')):
+for f in sorted(glob.glob(SHELF+'logic/*.txt')+glob.glob(SHELF+'spacetime/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'critics/*.txt')+glob.glob(SHELF+'biology/*.txt')+glob.glob(SHELF+'physics/*.txt')+glob.glob(SHELF+'computability/*.txt')+glob.glob(SHELF+'interlocutors/*.txt')+glob.glob(SHELF+'kant-corpus/*.txt')):
     shelf_paths[os.path.basename(os.path.dirname(f))+'/'+os.path.basename(f)]=f
 shelf_norm={k:norm(open(v,encoding='utf-8').read()) for k,v in shelf_paths.items()}
 de_all=' '.join(v for k,v in kant.items() if k.startswith('de-'))
 en_all=' '.join(v for k,v in kant.items() if k.startswith('en-'))
 
-SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics|computability)/[\w.\-]+\.txt)')
+SHELF_RE=re.compile(r'((?:logic|spacetime|critics|biology|physics|computability|interlocutors|kant-corpus)/[\w.\-]+\.txt)')
 L_RE=re.compile(r'\bL(\d+)(?:[\u2013-](\d+))?')
 
 def cite_after(t, end, limit=420):
